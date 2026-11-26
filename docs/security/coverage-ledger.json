@@ -1,0 +1,230 @@
+[
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/auth/google/callback/route.ts#GET",
+      "boundary": "src/app/api/auth/google/callback/route.ts#verifyState",
+      "subsystem": "auth",
+      "attack_class": "ATTACK-CLASSES.md#CSRF and cross-origin"
+    },
+    "surface": "GET /api/auth/google/callback",
+    "boundary": "OAuth state nonce verification",
+    "subsystem": "auth",
+    "attack_class": "CSRF and cross-origin",
+    "starting_paths": [
+      "src/app/api/auth/google/callback/route.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#CSRF and cross-origin",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fauth%2Fgoogle%2Fcallback%2Froute.ts%23GET::src%2Fapp%2Fapi%2Fauth%2Fgoogle%2Fcallback%2Froute.ts%23verifyState::auth::ATTACK-CLASSES.md%23CSRF%20and%20cross-origin"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/auth/google/callback/route.ts#redirect",
+      "boundary": "src/app/api/auth/google/callback/route.ts#tokenTransfer",
+      "subsystem": "auth",
+      "attack_class": "ATTACK-CLASSES.md#Information disclosure"
+    },
+    "surface": "OAuth callback session establishment",
+    "boundary": "Token channel security",
+    "subsystem": "auth",
+    "attack_class": "Information disclosure",
+    "starting_paths": [
+      "src/app/api/auth/google/callback/route.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Information disclosure",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fauth%2Fgoogle%2Fcallback%2Froute.ts%23redirect::src%2Fapp%2Fapi%2Fauth%2Fgoogle%2Fcallback%2Froute.ts%23tokenTransfer::auth::ATTACK-CLASSES.md%23Information%20disclosure"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/auth/grace/route.ts#POST",
+      "boundary": "src/lib/admin-data.ts#grantGracePro",
+      "subsystem": "billing",
+      "attack_class": "ATTACK-CLASSES.md#Rate limiting and quota"
+    },
+    "surface": "POST /api/auth/grace",
+    "boundary": "Trial quota and rate limits",
+    "subsystem": "billing",
+    "attack_class": "Rate limiting and quota",
+    "starting_paths": [
+      "src/app/api/auth/grace/route.ts",
+      "src/lib/admin-data.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Rate limiting and quota",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fauth%2Fgrace%2Froute.ts%23POST::src%2Flib%2Fadmin-data.ts%23grantGracePro::billing::ATTACK-CLASSES.md%23Rate%20limiting%20and%20quota"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/auth/login/route.ts#POST",
+      "boundary": "src/lib/user-auth.ts#loginStudentUser",
+      "subsystem": "auth",
+      "attack_class": "ATTACK-CLASSES.md#Access control"
+    },
+    "surface": "POST /api/auth/login",
+    "boundary": "Student login credential check",
+    "subsystem": "auth",
+    "attack_class": "Access control",
+    "starting_paths": [
+      "src/app/api/auth/login/route.ts",
+      "src/lib/user-auth.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fauth%2Flogin%2Froute.ts%23POST::src%2Flib%2Fuser-auth.ts%23loginStudentUser::auth::ATTACK-CLASSES.md%23Access%20control"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/auth/me/route.ts#POST",
+      "boundary": "src/lib/user-auth.ts#restoreOrUpsertUser",
+      "subsystem": "auth",
+      "attack_class": "ATTACK-CLASSES.md#Privilege escalation"
+    },
+    "surface": "POST /api/auth/me session sync",
+    "boundary": "Account restoration and entitlement state",
+    "subsystem": "auth",
+    "attack_class": "Privilege escalation",
+    "starting_paths": [
+      "src/app/api/auth/me/route.ts",
+      "src/lib/user-auth.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Privilege escalation",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fauth%2Fme%2Froute.ts%23POST::src%2Flib%2Fuser-auth.ts%23restoreOrUpsertUser::auth::ATTACK-CLASSES.md%23Privilege%20escalation"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/tts/route.ts#POST",
+      "boundary": "src/app/api/tts/route.ts#ssml",
+      "subsystem": "media",
+      "attack_class": "ATTACK-CLASSES.md#Injection"
+    },
+    "surface": "POST /api/tts",
+    "boundary": "SSML document synthesizer construction",
+    "subsystem": "media",
+    "attack_class": "Injection",
+    "starting_paths": [
+      "src/app/api/tts/route.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Ftts%2Froute.ts%23POST::src%2Fapp%2Fapi%2Ftts%2Froute.ts%23ssml::media::ATTACK-CLASSES.md%23Injection"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/app/api/webhooks/geidea/route.ts#POST",
+      "boundary": "src/lib/geidea.ts#queryGeideaOrderByReference",
+      "subsystem": "billing",
+      "attack_class": "ATTACK-CLASSES.md#Integrity and spoofing"
+    },
+    "surface": "POST /api/webhooks/geidea",
+    "boundary": "Geidea server payment verification",
+    "subsystem": "billing",
+    "attack_class": "Integrity and spoofing",
+    "starting_paths": [
+      "src/app/api/webhooks/geidea/route.ts",
+      "src/lib/geidea.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Integrity and spoofing",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Fapp%2Fapi%2Fwebhooks%2Fgeidea%2Froute.ts%23POST::src%2Flib%2Fgeidea.ts%23queryGeideaOrderByReference::billing::ATTACK-CLASSES.md%23Integrity%20and%20spoofing"
+  },
+  {
+    "canonical_refs": {
+      "surface": "src/lib/user-auth.ts#signUserToken",
+      "boundary": "src/lib/user-auth.ts#getAuthSecret",
+      "subsystem": "crypto",
+      "attack_class": "ATTACK-CLASSES.md#Cryptographic implementation"
+    },
+    "surface": "Session token signing and verification",
+    "boundary": "Cryptographic secret key management",
+    "subsystem": "crypto",
+    "attack_class": "Cryptographic implementation",
+    "starting_paths": [
+      "src/lib/user-auth.ts"
+    ],
+    "ordinary_attack_class_block": "ATTACK-CLASSES.md#Cryptographic implementation",
+    "selected_companion_blocks": [],
+    "excluded_blocks": [],
+    "prior_status": "new",
+    "attempts": [],
+    "wave": 1,
+    "status": "planned",
+    "agent_id": null,
+    "reviewed_paths": [],
+    "local_checks": [],
+    "result_fingerprints": [],
+    "unresolved": [],
+    "coverage_id": "src%2Flib%2Fuser-auth.ts%23signUserToken::src%2Flib%2Fuser-auth.ts%23getAuthSecret::crypto::ATTACK-CLASSES.md%23Cryptographic%20implementation"
+  }
+]

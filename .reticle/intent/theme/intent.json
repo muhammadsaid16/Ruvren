@@ -1,0 +1,19 @@
+{
+  "intents": {
+    "inline:switching-to-mono-theme-applies-mono-styling-and-697dcb6e": {
+      "binding": {
+        "kind": "state",
+        "path": "theme",
+        "store": "app"
+      },
+      "declaredAt": 1790372163209,
+      "id": "inline:switching-to-mono-theme-applies-mono-styling-and-697dcb6e",
+      "state": "bound",
+      "statement": "Switching to Mono theme applies mono styling and updates theme store state to mono",
+      "status": "agreed",
+      "subject": "theme"
+    }
+  },
+  "subject": "theme",
+  "version": 1
+}

@@ -1,0 +1,52 @@
+{
+  "intents": {
+    "inline:clicking-create-note-opens-note-editor-modal-d8bae7fc": {
+      "binding": {
+        "contains": "ملاحظة جديدة",
+        "kind": "text"
+      },
+      "declaredAt": 1790371933797,
+      "id": "inline:clicking-create-note-opens-note-editor-modal-d8bae7fc",
+      "provenBy": {
+        "at": 1790371934528,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371934528"
+      },
+      "state": "proved",
+      "statement": "Clicking create note opens note editor modal",
+      "status": "proved",
+      "subject": "notes",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/notes"
+      }
+    },
+    "inline:submitting-new-note-creates-and-displays-the-not-1ea32834": {
+      "binding": {
+        "contains": "قوانين نيوتن للحركة",
+        "kind": "text"
+      },
+      "declaredAt": 1790371981659,
+      "id": "inline:submitting-new-note-creates-and-displays-the-not-1ea32834",
+      "provenBy": {
+        "at": 1790371982352,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371982352"
+      },
+      "state": "proved",
+      "statement": "Submitting new note creates and displays the note card in the list",
+      "status": "proved",
+      "subject": "notes",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/notes"
+      }
+    }
+  },
+  "subject": "notes",
+  "version": 1
+}

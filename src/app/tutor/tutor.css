@@ -1,0 +1,26 @@
+.tutor-workspace {
+  height: calc(100dvh - 5rem - env(safe-area-inset-bottom));
+  min-height: 40rem;
+}
+.tutor-tool {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-muted-fg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 150ms, color 150ms;
+}
+.tutor-tool:hover, .tutor-tool[aria-expanded="true"] {
+  background: var(--color-surface-hover);
+  color: var(--color-fg);
+}
+@media (min-width: 768px) {
+  .tutor-workspace { height: 100dvh; min-height: 42rem; }
+}

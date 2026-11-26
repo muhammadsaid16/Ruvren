@@ -1,0 +1,169 @@
+/* ─── Stitch / Obsidian Dark-Hex Theme Universalizer ──────────────── */
+/* Maps hardcoded dark hexes to live theme tokens so Light mode, Paper mode,
+   and all 11 dark themes recolor cleanly without dark-on-dark or invisible text. */
+.bg-\[\#111827\] {
+  background-color: var(--color-surface) !important;
+}
+.bg-\[\#111827\]\/40 {
+  background-color: color-mix(in srgb, var(--color-surface) 40%, transparent) !important;
+}
+.bg-\[\#111827\]\/70 {
+  background-color: color-mix(in srgb, var(--color-surface) 70%, transparent) !important;
+}
+.bg-\[\#111827\]\/80 {
+  background-color: color-mix(in srgb, var(--color-surface) 80%, transparent) !important;
+}
+.bg-\[\#111827\]\/90 {
+  background-color: color-mix(in srgb, var(--color-surface) 90%, transparent) !important;
+}
+.bg-\[\#111827\]\/95 {
+  background-color: color-mix(in srgb, var(--color-surface) 95%, transparent) !important;
+}
+.hover\:bg-\[\#111827\]:hover {
+  background-color: var(--color-surface) !important;
+}
+
+.bg-\[\#0b0f17\] {
+  background-color: var(--color-bg) !important;
+}
+.bg-\[\#0b0f17\]\/50 {
+  background-color: color-mix(in srgb, var(--color-bg) 50%, transparent) !important;
+}
+.bg-\[\#0b0f17\]\/70 {
+  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent) !important;
+}
+.bg-\[\#0b0f17\]\/80 {
+  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent) !important;
+}
+.hover\:bg-\[\#0b0f17\]:hover {
+  background-color: var(--color-bg) !important;
+}
+
+.bg-\[\#131b2e\] {
+  background-color: var(--color-surface-raised) !important;
+}
+.bg-\[\#131b2e\]\/85 {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 85%, transparent) !important;
+}
+.bg-\[\#131b2e\]\/95 {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 95%, transparent) !important;
+}
+.hover\:bg-\[\#131b2e\]:hover {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.bg-\[\#1e293b\] {
+  background-color: var(--color-surface-hover) !important;
+}
+.bg-\[\#1e293b\]\/40 {
+  background-color: color-mix(in srgb, var(--color-surface-hover) 40%, transparent) !important;
+}
+.bg-\[\#1e293b\]\/50 {
+  background-color: color-mix(in srgb, var(--color-surface-hover) 50%, transparent) !important;
+}
+.bg-\[\#1e293b\]\/80 {
+  background-color: color-mix(in srgb, var(--color-surface-hover) 80%, transparent) !important;
+}
+.bg-\[\#1e293b\]\/95 {
+  background-color: color-mix(in srgb, var(--color-surface-hover) 95%, transparent) !important;
+}
+.hover\:bg-\[\#1e293b\]:hover {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.border-\[\#1e293b\] {
+  border-color: var(--color-border) !important;
+}
+.border-\[\#1e293b\]\/40 {
+  border-color: color-mix(in srgb, var(--color-border) 40%, transparent) !important;
+}
+.border-\[\#1e293b\]\/80 {
+  border-color: color-mix(in srgb, var(--color-border) 80%, transparent) !important;
+}
+.hover\:border-\[\#1e293b\]:hover {
+  border-color: var(--color-border-strong) !important;
+}
+
+.border-\[\#334155\] {
+  border-color: var(--color-border-strong) !important;
+}
+.border-\[\#475569\] {
+  border-color: var(--color-outline) !important;
+}
+
+.from-\[\#111827\], .from-\[\#0b0f17\], .from-\[\#0f172a\] {
+  --tw-gradient-from: var(--color-surface) var(--tw-gradient-from-position) !important;
+}
+.via-\[\#131b2e\], .via-\[\#1e293b\] {
+  --tw-gradient-via: var(--color-surface-raised) var(--tw-gradient-via-position) !important;
+}
+.to-\[\#111827\], .to-\[\#0f172a\], .to-\[\#0b0f17\], .to-\[\#131b2e\] {
+  --tw-gradient-to: var(--color-surface) var(--tw-gradient-to-position) !important;
+}
+
+.text-\[\#818cf8\] {
+  color: var(--color-primary) !important;
+}
+.hover\:text-\[\#818cf8\]:hover {
+  color: var(--color-primary) !important;
+}
+.bg-\[\#6366f1\] {
+  background-color: var(--color-primary) !important;
+  color: var(--color-on-primary-container) !important;
+}
+.hover\:bg-\[\#4f46e5\]:hover,
+.hover\:bg-\[\#6366f1\]:hover {
+  background-color: var(--color-primary-container) !important;
+}
+.bg-\[\#6366f1\]\/10,
+.bg-\[\#6366f1\]\/15,
+.bg-\[\#6366f1\]\/20,
+.bg-\[\#6366f1\]\/25 {
+  background-color: var(--color-accent-soft) !important;
+}
+.border-\[\#6366f1\] {
+  border-color: var(--color-primary) !important;
+}
+.border-\[\#6366f1\]\/20,
+.border-\[\#6366f1\]\/30,
+.border-\[\#6366f1\]\/40,
+.border-\[\#6366f1\]\/50 {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent) !important;
+}
+.hover\:border-\[\#6366f1\]:hover {
+  border-color: var(--color-primary) !important;
+}
+.hover\:border-\[\#6366f1\]\/40:hover,
+.hover\:border-\[\#6366f1\]\/50:hover,
+.hover\:border-\[\#6366f1\]\/60:hover {
+  border-color: var(--color-primary) !important;
+}
+
+/* Ensure filled primary/accent buttons and badges ALWAYS keep high-contrast text */
+.bg-\[\#6366f1\] .text-white,
+.bg-primary .text-white,
+.bg-primary-container .text-white,
+.bg-\[\#6366f1\] * {
+  color: var(--color-on-primary-container) !important;
+}
+.bg-\[\#6366f1\]\/10 *,
+.bg-\[\#6366f1\]\/15 *,
+.bg-\[\#6366f1\]\/20 *,
+.bg-\[\#6366f1\]\/25 * {
+  color: inherit !important;
+}
+
+/* Ensure secondary slate text colors adapt to theme tokens */
+.text-slate-400,
+.text-slate-300,
+.text-slate-500,
+.text-gray-400 {
+  color: var(--color-muted-fg) !important;
+}
+
+/* In light and paper themes, ensure headings and plain text do not stay white */
+[data-theme="light"] h1.text-white,
+[data-theme="light"] h2.text-white,
+[data-theme="light"] h3.text-white {
+  color: var(--color-fg) !important;
+}

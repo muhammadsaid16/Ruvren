@@ -1,0 +1,8 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ruvren</title>
+  <desc>Ruvren logo in brand blue.</desc>
+  <rect x="64" y="48" width="24" height="160" rx="4" fill="#0A84FF"/>
+  <rect x="64" y="48" width="80" height="24" rx="4" fill="#0A84FF"/>
+  <path d="M144 48 A36 36 0 0 1 144 120" stroke="#0A84FF" stroke-width="24" fill="none" stroke-linecap="butt"/>
+  <path d="M136 108 Q152 152 176 208" stroke="#0A84FF" stroke-width="24" fill="none" stroke-linecap="round"/>
+</svg>

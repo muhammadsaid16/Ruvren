@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-the-receiving-device-opens-the-sync-modal": {
+      "declaredAt": 1791936444728,
+      "id": "flow:drive-the-receiving-device-opens-the-sync-modal",
+      "state": "declared",
+      "statement": "The receiving device opens the sync modal",
+      "status": "proposed",
+      "subject": "drive-the-receiving-device-opens-the-syn",
+      "surface": {
+        "flow": "drive-the-receiving-device-opens-the-sync-modal"
+      },
+      "updatedAt": 1791936444733
+    }
+  },
+  "subject": "drive-the-receiving-device-opens-the-syn",
+  "version": 1
+}

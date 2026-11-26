@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "drive-theme-settings-leasee9a",
+  "projectId": "ruvren-f0e64937",
+  "createdAt": 1790367218174,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Use Mono theme"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "state": {
+          "path": "theme",
+          "store": "app",
+          "equals": "mono"
+        }
+      }
+    }
+  ],
+  "startPath": "/settings"
+}

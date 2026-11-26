@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-settings-opens-the-peerjs-sync-modal": {
+      "declaredAt": 1791936589017,
+      "id": "flow:drive-settings-opens-the-peerjs-sync-modal",
+      "state": "declared",
+      "statement": "Settings opens the PeerJS sync modal",
+      "status": "proposed",
+      "subject": "drive-settings-opens-the-peerjs-sync-mod",
+      "surface": {
+        "flow": "drive-settings-opens-the-peerjs-sync-modal"
+      },
+      "updatedAt": 1791936589024
+    }
+  },
+  "subject": "drive-settings-opens-the-peerjs-sync-mod",
+  "version": 1
+}

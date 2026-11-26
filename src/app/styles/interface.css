@@ -1,0 +1,36 @@
+/* Shared reading rhythm and interaction treatment across every study workspace. */
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), a, select:not(:disabled), summary { touch-action: manipulation; }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  input, textarea, select { accent-color: var(--color-primary); }
+}
+
+.app-main { scroll-padding-block: 1.5rem 6rem; }
+.app-main:focus { outline: none; }
+.page-enter { min-width: 0; }
+.md-p, .md-ul, .md-ol { overflow-wrap: anywhere; }
+
+.skip-to-content {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.skip-to-content:focus { transform: none; }
+
+/* Touch users cannot reveal secondary actions by hovering. */
+@media (hover: none) {
+  .note-quick-action { opacity: 1; }
+}
+.note-quick-action:focus-within { opacity: 1; }
+
+@media (max-width: 639px) {
+  .app-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .app-main textarea, .app-main select { font-size: 1rem; }
+}

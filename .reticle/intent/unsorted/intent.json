@@ -1,0 +1,860 @@
+{
+  "intents": {
+    "inline:a-device-that-enters-the-sender-s-6-digit-pairin-58100aa2": {
+      "binding": {
+        "kind": "anyOf",
+        "predicates": [
+          {
+            "contains": "Sync complete",
+            "kind": "text"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Try again",
+              "role": "button"
+            },
+            "state": "present"
+          }
+        ]
+      },
+      "declaredAt": 1791936431331,
+      "id": "inline:a-device-that-enters-the-sender-s-6-digit-pairin-58100aa2",
+      "state": "bound",
+      "statement": "A device that enters the sender's 6-digit pairing code connects peer-to-peer, receives the library over a WebRTC DataChannel, merges it, and acknowledges back to the sender",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936431338
+    },
+    "inline:a-device-that-enters-the-sender-s-6-digit-pairin-e033064e": {
+      "binding": {
+        "contains": "Sync complete",
+        "kind": "text"
+      },
+      "declaredAt": 1791936071286,
+      "id": "inline:a-device-that-enters-the-sender-s-6-digit-pairin-e033064e",
+      "state": "bound",
+      "statement": "A device that enters the sender's 6-digit pairing code connects peer-to-peer, receives the library over a WebRTC DataChannel, merges it, and reports success",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936071295
+    },
+    "inline:a-second-device-enters-the-sender-s-6-digit-pair-bdcdf59e": {
+      "binding": {
+        "kind": "anyOf",
+        "predicates": [
+          {
+            "contains": "Sync complete",
+            "kind": "text"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "name": "Try again",
+              "role": "button"
+            },
+            "state": "present"
+          }
+        ]
+      },
+      "declaredAt": 1791936467272,
+      "id": "inline:a-second-device-enters-the-sender-s-6-digit-pair-bdcdf59e",
+      "state": "bound",
+      "statement": "A second device enters the sender's 6-digit pairing code, connects peer-to-peer, receives the library over a WebRTC DataChannel, merges it locally, and reports success",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936467281
+    },
+    "inline:clicking-import-button-opens-universal-import-an-573426a0": {
+      "binding": {
+        "contains": "استيراد ونسخ احتياطي شامل",
+        "kind": "text"
+      },
+      "declaredAt": 1790371831483,
+      "id": "inline:clicking-import-button-opens-universal-import-an-573426a0",
+      "state": "bound",
+      "statement": "Clicking import button opens universal import and backup modal",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:clicking-load-starter-deck-populates-graph-nodes-dcaffdf3": {
+      "binding": {
+        "contains": "Filter Nodes",
+        "kind": "text"
+      },
+      "declaredAt": 1790369591973,
+      "id": "inline:clicking-load-starter-deck-populates-graph-nodes-dcaffdf3",
+      "state": "bound",
+      "statement": "Clicking Load Starter Deck populates graph nodes",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:clicking-load-starter-deck-seeds-the-sample-subj-8859ea3e": {
+      "binding": {
+        "contains": "Modern Web Architecture",
+        "kind": "text"
+      },
+      "declaredAt": 1790367185366,
+      "id": "inline:clicking-load-starter-deck-seeds-the-sample-subj-8859ea3e",
+      "state": "bound",
+      "statement": "Clicking Load Starter Deck seeds the sample subjects and study session",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:clicking-zoom-in-on-knowledge-graph-increases-ca-4572d087": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "إعادة ضبط العرض",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790372013612,
+      "id": "inline:clicking-zoom-in-on-knowledge-graph-increases-ca-4572d087",
+      "state": "bound",
+      "statement": "Clicking zoom in on knowledge graph increases canvas scale",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:close-keyboard-shortcuts-modal-bea17d10": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "text": "Space"
+        }
+      },
+      "declaredAt": 1790420485644,
+      "id": "inline:close-keyboard-shortcuts-modal-bea17d10",
+      "state": "bound",
+      "statement": "Close keyboard shortcuts modal",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790420485657
+    },
+    "inline:entering-note-title-enables-creation-cc2e307d": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "إنشاء",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790371976229,
+      "id": "inline:entering-note-title-enables-creation-cc2e307d",
+      "state": "bound",
+      "statement": "Entering note title enables creation",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:exit-focus-mode-back-to-sessions-and-ensure-all-f9df760f": {
+      "binding": {
+        "kind": "route",
+        "pathname": "/sessions"
+      },
+      "declaredAt": 1790420586967,
+      "id": "inline:exit-focus-mode-back-to-sessions-and-ensure-all-f9df760f",
+      "provenBy": {
+        "at": 1790420587604,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420587604"
+      },
+      "state": "proved",
+      "statement": "Exit focus mode back to /sessions and ensure all audio stops cleanly",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/sessions"
+      },
+      "updatedAt": 1790420587620
+    },
+    "inline:exit-focus-mode-back-to-sessions-b11b8f40": {
+      "binding": {
+        "kind": "route",
+        "pathname": "/sessions"
+      },
+      "declaredAt": 1790419292334,
+      "id": "inline:exit-focus-mode-back-to-sessions-b11b8f40",
+      "provenBy": {
+        "at": 1790419292930,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790419292930"
+      },
+      "state": "proved",
+      "statement": "Exit Focus Mode back to /sessions",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/sessions"
+      },
+      "updatedAt": 1790419292939
+    },
+    "inline:home-page-widgets-are-balanced-in-2-columns-with-0e3d21cc": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Focus Zone",
+            "kind": "text"
+          },
+          {
+            "contains": "Daily review log",
+            "kind": "text"
+          },
+          {
+            "contains": "Goals",
+            "kind": "text"
+          }
+        ]
+      },
+      "declaredAt": 1790366199051,
+      "id": "inline:home-page-widgets-are-balanced-in-2-columns-with-0e3d21cc",
+      "provenBy": {
+        "at": 1790366199089,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790366199089"
+      },
+      "state": "proved",
+      "statement": "Home page widgets are balanced in 2 columns with Focus Zone, Review log, and Goals rendered",
+      "status": "proved",
+      "subject": "unsorted"
+    },
+    "inline:library-header-rendered-with-import-backup-and-n-64bac1da": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Import / Backup",
+            "kind": "text"
+          },
+          {
+            "contains": "New Subject",
+            "kind": "text"
+          }
+        ]
+      },
+      "declaredAt": 1790366205815,
+      "id": "inline:library-header-rendered-with-import-backup-and-n-64bac1da",
+      "state": "bound",
+      "statement": "Library header rendered with Import / Backup and New Subject buttons grouped together",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:navigating-from-sessions-to-the-dedicated-focus-23ee9b52": {
+      "binding": {
+        "kind": "route",
+        "pathname": "/focus"
+      },
+      "declaredAt": 1790419232324,
+      "id": "inline:navigating-from-sessions-to-the-dedicated-focus-23ee9b52",
+      "provenBy": {
+        "at": 1790419235197,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790419235197"
+      },
+      "state": "proved",
+      "statement": "Navigating from /sessions to the dedicated /focus mode page",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/sessions/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790419235213
+    },
+    "inline:open-ambient-sounds-and-youtube-music-drawer-ef623492": {
+      "binding": {
+        "contains": "أصوات طبيعية هادئة",
+        "kind": "text"
+      },
+      "declaredAt": 1790422574138,
+      "id": "inline:open-ambient-sounds-and-youtube-music-drawer-ef623492",
+      "state": "bound",
+      "statement": "Open ambient sounds and YouTube music drawer",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790422574150
+    },
+    "inline:open-keyboard-shortcuts-modal-and-verify-it-is-r-b8f4afa4": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "text": "Space"
+        }
+      },
+      "declaredAt": 1790420467721,
+      "id": "inline:open-keyboard-shortcuts-modal-and-verify-it-is-r-b8f4afa4",
+      "provenBy": {
+        "at": 1790420469819,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420469819"
+      },
+      "state": "proved",
+      "statement": "Open keyboard shortcuts modal and verify it is rendered properly in portal",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420469828
+    },
+    "inline:open-scene-menu-33c26713": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "محطة أزهار الكرز",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790420565012,
+      "id": "inline:open-scene-menu-33c26713",
+      "provenBy": {
+        "at": 1790420565568,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420565568"
+      },
+      "state": "proved",
+      "statement": "Open scene menu",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420565575
+    },
+    "inline:open-sound-menu-and-check-youtube-music-tab-butt-c68e135a": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "موسيقى YouTube",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790420509802,
+      "id": "inline:open-sound-menu-and-check-youtube-music-tab-butt-c68e135a",
+      "provenBy": {
+        "at": 1790420511779,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420511779"
+      },
+      "state": "proved",
+      "statement": "Open sound menu and check YouTube Music tab button",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420511787
+    },
+    "inline:open-the-atmospheric-scene-switcher-menu-d3b8aeb3": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "button",
+          "text": "مقصورة دافئة مع مدفأة"
+        }
+      },
+      "declaredAt": 1790419247475,
+      "id": "inline:open-the-atmospheric-scene-switcher-menu-d3b8aeb3",
+      "state": "bound",
+      "statement": "Open the atmospheric scene switcher menu",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790419247481
+    },
+    "inline:open-the-scenes-and-wallpapers-drawer-to-verify-2ac4c738": {
+      "binding": {
+        "contains": "58 MB",
+        "kind": "text"
+      },
+      "declaredAt": 1790422555945,
+      "id": "inline:open-the-scenes-and-wallpapers-drawer-to-verify-2ac4c738",
+      "provenBy": {
+        "at": 1790422556486,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790422556486"
+      },
+      "state": "proved",
+      "statement": "Open the scenes and wallpapers drawer to verify live wallpapers and MB badges",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790422556497
+    },
+    "inline:opening-the-custom-timer-settings-modal-to-confi-c262ef29": {
+      "binding": {
+        "contains": "إعدادات المؤقت المخصص",
+        "kind": "text"
+      },
+      "declaredAt": 1790422509246,
+      "id": "inline:opening-the-custom-timer-settings-modal-to-confi-c262ef29",
+      "state": "bound",
+      "statement": "Opening the custom timer settings modal to configure focus and break durations",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790422509256
+    },
+    "inline:opening-the-new-peerjs-sync-modal-from-settings-eac85f6a": {
+      "binding": {
+        "contains": "Generate Sync Code",
+        "kind": "text"
+      },
+      "declaredAt": 1791935906526,
+      "id": "inline:opening-the-new-peerjs-sync-modal-from-settings-eac85f6a",
+      "state": "bound",
+      "statement": "Opening the new PeerJS sync modal from Settings replaces the animated-QR modal",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791935906541
+    },
+    "inline:receive-mode-exposes-a-field-for-the-sender-s-6-6e7b9a99": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "pairing code",
+          "role": "textbox"
+        }
+      },
+      "declaredAt": 1791936034387,
+      "id": "inline:receive-mode-exposes-a-field-for-the-sender-s-6-6e7b9a99",
+      "state": "bound",
+      "statement": "Receive mode exposes a field for the sender's 6-digit pairing code",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936034395
+    },
+    "inline:save-and-apply-custom-timer-preset-30-10-a43dde3c": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "button",
+          "text": "30 / 10 ( مخصص )"
+        }
+      },
+      "declaredAt": 1790422536870,
+      "id": "inline:save-and-apply-custom-timer-preset-30-10-a43dde3c",
+      "state": "bound",
+      "statement": "Save and apply custom timer preset 30/10",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790422536879
+    },
+    "inline:select-30-minutes-focus-duration-in-custom-timer-b01b167f": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "button",
+          "text": "حفظ وتطبيق"
+        }
+      },
+      "declaredAt": 1790422528018,
+      "id": "inline:select-30-minutes-focus-duration-in-custom-timer-b01b167f",
+      "state": "bound",
+      "statement": "Select 30 minutes focus duration in custom timer modal",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790422528030
+    },
+    "inline:select-sakura-live-canvas-background-9f16918c": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "component": "SakuraCanvas"
+        }
+      },
+      "declaredAt": 1790420574405,
+      "id": "inline:select-sakura-live-canvas-background-9f16918c",
+      "provenBy": {
+        "at": 1790420574949,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420574949"
+      },
+      "state": "proved",
+      "statement": "Select Sakura live canvas background",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420574958
+    },
+    "inline:select-the-cozy-cabin-fireplace-scene-4f8f7efa": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "كوخ المدفأة الدافئ",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790419262613,
+      "id": "inline:select-the-cozy-cabin-fireplace-scene-4f8f7efa",
+      "state": "bound",
+      "statement": "Select the cozy cabin fireplace scene",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790419262623
+    },
+    "inline:select-waves-ambient-sound-and-verify-bottom-sta-c6d85bb8": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "button",
+          "text": "الأصوات والموسيقى: أمواج"
+        }
+      },
+      "declaredAt": 1790422593957,
+      "id": "inline:select-waves-ambient-sound-and-verify-bottom-sta-c6d85bb8",
+      "provenBy": {
+        "at": 1790422594491,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790422594491"
+      },
+      "state": "proved",
+      "statement": "Select Waves ambient sound and verify bottom status updates",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790422594503
+    },
+    "inline:selecting-50-10-pomodoro-preset-configures-exten-de5ab6d6": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "50/10",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790372095994,
+      "id": "inline:selecting-50-10-pomodoro-preset-configures-exten-de5ab6d6",
+      "state": "bound",
+      "statement": "Selecting 50/10 pomodoro preset configures extended focus duration",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:selecting-a-subject-highlights-it-and-configures-d8242581": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "الفيزياء المتقدمة",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790372053277,
+      "id": "inline:selecting-a-subject-highlights-it-and-configures-d8242581",
+      "state": "bound",
+      "statement": "Selecting a subject highlights it and configures exam target",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:settings-opens-the-peerjs-sync-modal-417ea12b": {
+      "binding": {
+        "contains": "Generate Sync Code",
+        "kind": "text"
+      },
+      "declaredAt": 1791936250902,
+      "id": "inline:settings-opens-the-peerjs-sync-modal-417ea12b",
+      "state": "bound",
+      "statement": "Settings opens the PeerJS sync modal",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936250910
+    },
+    "inline:settings-opens-the-peerjs-sync-modal-so-a-device-322f14bb": {
+      "binding": {
+        "contains": "Generate Sync Code",
+        "kind": "text"
+      },
+      "declaredAt": 1791936367126,
+      "id": "inline:settings-opens-the-peerjs-sync-modal-so-a-device-322f14bb",
+      "state": "bound",
+      "statement": "Settings opens the PeerJS sync modal so a device can publish a pairing code",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936367133
+    },
+    "inline:start-the-stopwatch-and-verify-button-turns-to-p-366ae672": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Pause Stopwatch",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790419282207,
+      "id": "inline:start-the-stopwatch-and-verify-button-turns-to-p-366ae672",
+      "state": "bound",
+      "statement": "Start the stopwatch and verify button turns to Pause Stopwatch",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790419282217
+    },
+    "inline:starting-pomodoro-timer-in-focuszone-initiates-c-8766b1d2": {
+      "binding": {
+        "contains": "إيقاف مؤقت",
+        "kind": "text"
+      },
+      "declaredAt": 1790371728706,
+      "id": "inline:starting-pomodoro-timer-in-focuszone-initiates-c-8766b1d2",
+      "state": "bound",
+      "statement": "Starting Pomodoro timer in FocusZone initiates countdown and updates button to pause",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:stop-and-save-the-synchronized-stopwatch-session-16837535": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "ابدأ",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790419299400,
+      "id": "inline:stop-and-save-the-synchronized-stopwatch-session-16837535",
+      "provenBy": {
+        "at": 1790419299958,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790419299958"
+      },
+      "state": "proved",
+      "statement": "Stop and save the synchronized stopwatch session from /sessions",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/sessions/page.tsx"
+        ],
+        "route": "/sessions"
+      },
+      "updatedAt": 1790419299965
+    },
+    "inline:stopping-pomodoro-session-resets-timer-and-resto-9361bc85": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "ابدأ جلسة تركيز",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790371750753,
+      "id": "inline:stopping-pomodoro-session-resets-timer-and-resto-9361bc85",
+      "provenBy": {
+        "at": 1790371751456,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371751456"
+      },
+      "state": "proved",
+      "statement": "Stopping Pomodoro session resets timer and restores the start session button",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/components/focus-zone.tsx"
+        ]
+      }
+    },
+    "inline:switch-mode-to-stopwatch-hiding-pomodoro-presets-ecf85117": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "name": "25/5",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790419269293,
+      "id": "inline:switch-mode-to-stopwatch-hiding-pomodoro-presets-ecf85117",
+      "provenBy": {
+        "at": 1790419269827,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790419269827"
+      },
+      "state": "proved",
+      "statement": "Switch mode to Stopwatch, hiding pomodoro presets",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790419269835
+    },
+    "inline:switch-to-youtube-music-search-tab-0c838543": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "role": "textbox"
+        }
+      },
+      "declaredAt": 1790422603583,
+      "id": "inline:switch-to-youtube-music-search-tab-0c838543",
+      "provenBy": {
+        "at": 1790422605774,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790422605774"
+      },
+      "state": "proved",
+      "statement": "Switch to YouTube Music search tab",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790422605784
+    },
+    "inline:switch-to-youtube-music-tab-in-sounds-drawer-e0ee53aa": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "placeholder": "ابحث عن أغاني أو مقاطع Lo-Fi…"
+        }
+      },
+      "declaredAt": 1790420522193,
+      "id": "inline:switch-to-youtube-music-tab-in-sounds-drawer-e0ee53aa",
+      "provenBy": {
+        "at": 1790420523777,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790420523777"
+      },
+      "state": "proved",
+      "statement": "Switch to YouTube Music tab in sounds drawer",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420523785
+    },
+    "inline:switching-to-pomodoro-mode-displays-pomodoro-int-d7899eeb": {
+      "binding": {
+        "contains": "وقت العمل (دقيقة)",
+        "kind": "text"
+      },
+      "declaredAt": 1790372082334,
+      "id": "inline:switching-to-pomodoro-mode-displays-pomodoro-int-d7899eeb",
+      "state": "bound",
+      "statement": "Switching to Pomodoro mode displays pomodoro interval settings and presets",
+      "status": "agreed",
+      "subject": "unsorted"
+    },
+    "inline:the-second-device-opens-the-sync-modal-and-switc-9c58977a": {
+      "binding": {
+        "contains": "Receive from Device",
+        "kind": "text"
+      },
+      "declaredAt": 1791936006372,
+      "id": "inline:the-second-device-opens-the-sync-modal-and-switc-9c58977a",
+      "state": "bound",
+      "statement": "The second device opens the sync modal and switches to Receive mode",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1791936006382
+    },
+    "inline:trigger-youtube-music-search-for-lofi-study-beat-40802d58": {
+      "binding": {
+        "kind": "net",
+        "urlContains": "/api/ytmusic/search"
+      },
+      "declaredAt": 1790420542059,
+      "id": "inline:trigger-youtube-music-search-for-lofi-study-beat-40802d58",
+      "state": "bound",
+      "statement": "Trigger YouTube Music search for Lofi Study Beats",
+      "status": "proposed",
+      "subject": "unsorted",
+      "updatedAt": 1790420542068
+    },
+    "inline:verify-shortcuts-modal-is-gone-f0c78908": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "name": "Space"
+        }
+      },
+      "declaredAt": 1790420501072,
+      "id": "inline:verify-shortcuts-modal-is-gone-f0c78908",
+      "provenBy": {
+        "at": 1790420501102,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790420501102"
+      },
+      "state": "proved",
+      "statement": "Verify shortcuts modal is gone",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790420501110
+    },
+    "inline:verify-that-stopwatch-is-running-with-pause-butt-a741d939": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Pause",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790419289751,
+      "id": "inline:verify-that-stopwatch-is-running-with-pause-butt-a741d939",
+      "provenBy": {
+        "at": 1790419289776,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790419289776"
+      },
+      "state": "proved",
+      "statement": "Verify that stopwatch is running with Pause button visible",
+      "status": "proved",
+      "subject": "unsorted",
+      "surface": {
+        "files": [
+          "src/app/focus/page.tsx"
+        ],
+        "route": "/focus"
+      },
+      "updatedAt": 1790419289788
+    }
+  },
+  "subject": "unsorted",
+  "version": 1
+}

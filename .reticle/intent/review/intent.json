@@ -1,0 +1,39 @@
+{
+  "intents": {
+    "inline:review-page-renders-donut-chart-with-modern-web-f2465bb6": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Modern Web Architecture",
+            "kind": "text"
+          },
+          {
+            "contains": "Total study time",
+            "kind": "text"
+          },
+          {
+            "contains": "Daily activity",
+            "kind": "text"
+          }
+        ]
+      },
+      "declaredAt": 1790367229419,
+      "id": "inline:review-page-renders-donut-chart-with-modern-web-f2465bb6",
+      "provenBy": {
+        "at": 1790367229479,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790367229479"
+      },
+      "state": "proved",
+      "statement": "Review page renders Donut chart with Modern Web Architecture and tracked Daily activity bars in mono theme",
+      "status": "proved",
+      "subject": "review",
+      "surface": {
+        "route": "/review"
+      }
+    }
+  },
+  "subject": "review",
+  "version": 1
+}

@@ -1,0 +1,103 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+.dev-auth-secret
+
+# local database files (don't commit)
+*.db
+*.db-journal
+dev.db*
+*.sqlite
+*.sqlite3
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+# ...except the template. It holds no values and is the only place the
+# required vars are listed, so ignoring it left clones with no env contract.
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# netlify
+.netlify/
+next-env.d.ts
+
+/src/generated/prisma
+
+# local audit artifacts
+_e2e/screenshots-v2/
+_e2e/montages-v2/
+_e2e/audit-v2.json
+
+# AutoClaw/ZCode scratch
+.openclaw/
+
+# Freebuff session scratch (project-id and run.md are tracked on purpose;
+# preview logs are per-session and carry nothing but a dev-server transcript)
+.freebuff/preview-*.log
+
+# Midscene E2E run artifacts (logs + HTML reports, regenerated every run)
+midscene_run/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local LAN sync cache
+.lan-sync-cache.json
+
+.neon
+
+# Runtime admin-store written by src/lib/admin-data.ts.
+# This file is the local dev/test backend for admin data (and the seed for a
+# fresh production container). It holds real accounts and orders, so runtime
+# writes must never be committed. NOTE: .admin_store.json is still tracked from
+# before this rule existed — untrack it with `git rm --cached .admin_store.json`.
+.admin_store.backup.json
+.admin_store.json
+
+# Reticle capsules (transient failure captures)
+.reticle/capsules/
+
+# Reticle machine-local scratch (shared artifacts live in .reticle/)
+.reticle-setup-crash.log
+.reticle/request.json
+.reticle/platform-moments.json
+
+# Android & Gradle Build Artifacts
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/

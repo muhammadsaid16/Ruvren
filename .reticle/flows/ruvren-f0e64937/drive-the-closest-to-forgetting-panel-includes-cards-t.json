@@ -1,0 +1,150 @@
+{
+  "version": 2,
+  "name": "drive-the-closest-to-forgetting-panel-includes-cards-t",
+  "projectId": "ruvren-f0e64937",
+  "createdAt": 1792839905300,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "nav-home"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "by": "testid",
+              "value": "dashboard-ready"
+            },
+            "state": "present"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "by": "testid",
+              "value": "at-risk-review-0"
+            },
+            "state": "present"
+          }
+        ]
+      },
+      "timeoutMs": 30000,
+      "page": "/",
+      "source": {
+        "file": "src/components/sidebar.tsx",
+        "line": 482
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "at-risk-review-0"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "by": "testid",
+          "value": "at-risk-show-answer"
+        }
+      },
+      "timeoutMs": 8000,
+      "page": "/",
+      "source": {
+        "file": "src/components/ui.tsx",
+        "line": 54
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "at-risk-show-answer"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "by": "testid",
+          "value": "at-risk-back"
+        }
+      },
+      "timeoutMs": 8000,
+      "page": "/",
+      "source": {
+        "file": "src/components/ui.tsx",
+        "line": 54
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "at-risk-rate-good"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "by": "testid",
+              "value": "toast-success"
+            },
+            "state": "present"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "by": "testid",
+              "value": "at-risk-row-0"
+            },
+            "state": "present"
+          }
+        ]
+      },
+      "timeoutMs": 15000,
+      "page": "/",
+      "source": {
+        "file": "src/components/dashboard/at-risk-cards-list.tsx",
+        "line": 346
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "the Closest to Forgetting panel includes cards that were never reviewed but are already overdue, ranked above cards whose recall is still high",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "freebuff-agent"
+  },
+  "intentId": "flow:drive-the-closest-to-forgetting-panel-includes-cards-t",
+  "learned": [
+    {
+      "kind": "request-never-settled",
+      "step": 0,
+      "state": "open",
+      "cleanRuns": 0
+    }
+  ]
+}

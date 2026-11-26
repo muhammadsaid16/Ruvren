@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "drive-theme-settings-leased18",
+  "projectId": "ruvren-f0e64937",
+  "createdAt": 1790366292799,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Use Mono theme"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "state": {
+          "path": "theme",
+          "store": "app",
+          "equals": "mono"
+        }
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "العربية"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "state": {
+          "path": "lang",
+          "store": "app",
+          "equals": "ar"
+        }
+      }
+    }
+  ],
+  "startPath": "/settings"
+}

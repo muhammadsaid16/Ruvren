@@ -1,0 +1,46 @@
+{
+  "intents": {
+    "inline:rating-a-never-reviewed-overdue-card-in-the-clos-8d5e6042": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "by": "text",
+              "value": "Reviewed — schedule updated"
+            }
+          },
+          {
+            "absent": true,
+            "kind": "element",
+            "query": {
+              "by": "text",
+              "value": "LATE-NEW 0"
+            }
+          }
+        ]
+      },
+      "declaredAt": 1792839874943,
+      "id": "inline:rating-a-never-reviewed-overdue-card-in-the-clos-8d5e6042",
+      "provenBy": {
+        "at": 1792839878852,
+        "grade": "presence",
+        "runId": "drive-sf17e72c1-f830-4560-b178-e270e434d12f",
+        "verdictId": "reticle_act_and_wait:1792839878852"
+      },
+      "state": "proved",
+      "statement": "rating a never-reviewed overdue card in the Closest to Forgetting panel writes its FSRS review and re-ranks it out of the top of the list instead of leaving it stuck as NEW",
+      "status": "proved",
+      "subject": "dashboard",
+      "surface": {
+        "files": [
+          "src/components/dashboard/at-risk-cards-list.tsx"
+        ]
+      },
+      "updatedAt": 1792839878863
+    }
+  },
+  "subject": "dashboard",
+  "version": 1
+}

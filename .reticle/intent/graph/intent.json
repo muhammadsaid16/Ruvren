@@ -1,0 +1,117 @@
+{
+  "intents": {
+    "inline:knowledge-graph-renders-completely-with-arabic-t-9c283fc5": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "شبكة المعرفة",
+            "kind": "text"
+          },
+          {
+            "contains": "تصفية العقد",
+            "kind": "text"
+          },
+          {
+            "contains": "روابط الويكي",
+            "kind": "text"
+          }
+        ]
+      },
+      "declaredAt": 1790366304379,
+      "id": "inline:knowledge-graph-renders-completely-with-arabic-t-9c283fc5",
+      "provenBy": {
+        "at": 1790366304403,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790366304403"
+      },
+      "state": "proved",
+      "statement": "Knowledge Graph renders completely with Arabic translations for graph controls and filters",
+      "status": "proved",
+      "subject": "graph",
+      "surface": {
+        "route": "/graph"
+      }
+    },
+    "inline:resuming-graph-physics-restarts-simulation-and-d-8909b1ef": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "إيقاف الحركة",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790372035431,
+      "id": "inline:resuming-graph-physics-restarts-simulation-and-d-8909b1ef",
+      "provenBy": {
+        "at": 1790372036117,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790372036117"
+      },
+      "state": "proved",
+      "statement": "Resuming graph physics restarts simulation and displays pause button",
+      "status": "proved",
+      "subject": "graph",
+      "surface": {
+        "files": [
+          "src/components/knowledge-graph.tsx"
+        ],
+        "route": "/graph"
+      }
+    },
+    "inline:toggling-graph-physics-pauses-simulation-and-dis-dbdb9ccd": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "تشغيل الحركة",
+          "role": "button"
+        }
+      },
+      "declaredAt": 1790372025359,
+      "id": "inline:toggling-graph-physics-pauses-simulation-and-dis-dbdb9ccd",
+      "provenBy": {
+        "at": 1790372026054,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790372026054"
+      },
+      "state": "proved",
+      "statement": "Toggling graph physics pauses simulation and displays resume button",
+      "status": "proved",
+      "subject": "graph",
+      "surface": {
+        "files": [
+          "src/components/knowledge-graph.tsx"
+        ],
+        "route": "/graph"
+      }
+    },
+    "inline:when-no-node-is-focused-or-clicked-outside-the-i-5056f630": {
+      "binding": {
+        "kind": "not",
+        "predicate": {
+          "contains": "Double click to open",
+          "kind": "text"
+        }
+      },
+      "declaredAt": 1790369609964,
+      "id": "inline:when-no-node-is-focused-or-clicked-outside-the-i-5056f630",
+      "provenBy": {
+        "at": 1790369610016,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790369610016"
+      },
+      "state": "proved",
+      "statement": "When no node is focused or clicked outside, the inspector card is dismissed",
+      "status": "proved",
+      "subject": "graph",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/graph"
+      }
+    }
+  },
+  "subject": "graph",
+  "version": 1
+}

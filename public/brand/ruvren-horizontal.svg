@@ -1,0 +1,26 @@
+<svg width="576" height="256" viewBox="0 0 576 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ruvren</title>
+  <desc>Horizontal lockup: Flowing R symbol + wordmark in Sora 700 outlines.</desc>
+  <!-- Symbol -->
+  <g id="symbol">
+    <rect x="48" y="48" width="24" height="160" rx="4" fill="#000"/>
+    <rect x="48" y="48" width="80" height="24" rx="4" fill="#000"/>
+    <path d="M128 48 A36 36 0 0 1 128 120" stroke="#000" stroke-width="24" fill="none" stroke-linecap="butt"/>
+    <path d="M120 108 Q136 152 160 208" stroke="#000" stroke-width="24" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Wordmark: Sora 700 outlines -->
+  <g id="wordmark" fill="#000">
+    <!-- R -->
+    <path d="M82 800v-736h287q91 0 158 27.5t103 81.5t36 136v16q0 81 -36 134t-101 80l186 261h-190l-159 -234h-120v234h-164zM246 203v234h136q36 0 62.5 -14.5t41 -41t14.5 -61.5t-14.5 -61.5t-41 -41t-62.5 -14.5h-136z" transform="translate(200, 88.4) scale(0.092)"/>
+    <!-- u -->
+    <path d="M258 817q-95 0 -146 -61.5t-51 -185.5v-318h160v326q0 44 25 70t67 26q43 0 70 -27t27 -73v-322h160v548h-127v-126q-4 18 -10 33q-22 56 -64 83t-104 27h-7z" transform="translate(266, 88.4) scale(0.092)"/>
+    <!-- v -->
+    <path d="M179 800l-164 -548h165l117 415h23l101 -415h154l-142 548h-254z" transform="translate(324, 88.4) scale(0.092)"/>
+    <!-- r -->
+    <path d="M73 800v-548h127v181q9 -78 47 -125q49 -63 143 -63h21v138h-40q-66 0 -102 35.5t-36 102.5v279h-160z" transform="translate(377, 88.4) scale(0.092)"/>
+    <!-- e -->
+    <path d="M324 819q-70 0 -123.5 -24t-89 -64.5t-54 -91t-18.5 -103.5v-20q0 -55 18.5 -105.5t53.5 -90.5t87.5 -63.5t119.5 -23.5q88 0 148.5 39.5t92.5 103t32 138.5v54h-400q3 24 11 44q14 37 44 57t78 20q44 0 72 -17t38 -42h147q-12 55 -47 98t-88 67t-122 24zM192 477h247 q-3 -23 -11 -42q-14 -35 -41.5 -53.5t-68.5 -18.5q-42 0 -71 19t-44 55q-7 18 -11 40z" transform="translate(414, 88.4) scale(0.092)"/>
+    <!-- n -->
+    <path d="M73 800v-548h127v138q5 -23 13 -43q21 -56 65 -84t107 -28h7q96 0 146.5 62.5t50.5 189.5v313h-160v-322q0 -44 -26 -72t-70 -28q-45 0 -72.5 28.5t-27.5 74.5v319h-160z" transform="translate(470, 88.4) scale(0.092)"/>
+  </g>
+</svg>

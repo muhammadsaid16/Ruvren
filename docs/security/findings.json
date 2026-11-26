@@ -1,0 +1,568 @@
+[
+  {
+    "verdict": "confirmed",
+    "fingerprint": "auth-hardcoded-secret-token-forgery",
+    "title": "Cryptographic Token Forgery via Hardcoded Fallback Secret",
+    "description": "When AUTH_SECRET and ADMIN_SECRET_KEY environment variables are unset, the system fell back to a hardcoded string ('ruvren-student-auth-secret-key-2026'), allowing anyone to forge HMAC-SHA256 session tokens for arbitrary user IDs.",
+    "root_cause": "Static default secret key in src/lib/user-auth.ts allowed offline generation of valid session tokens.",
+    "intended_behavior": "The application must fail closed in production without configured secrets and use strong ephemeral secrets in local development.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/lib/user-auth.ts",
+        "line": 36,
+        "scope": "module",
+        "description": "Static fallback string is defined as secret key for HMAC token signing."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/lib/user-auth.ts",
+        "line": 67,
+        "scope": "signUserToken",
+        "description": "HMAC signature is computed with predictable key."
+      },
+      {
+        "kind": "sink",
+        "file": "src/lib/user-auth.ts",
+        "line": 86,
+        "scope": "verifyUserToken",
+        "description": "Offline forged token matches expected HMAC signature and is accepted as valid."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/lib/user-auth.ts",
+        "line": 36,
+        "description": "Hardcoded fallback secret string present in source code."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "environmental_dependency",
+        "description": "AUTH_SECRET and ADMIN_SECRET_KEY are unset in runtime environment."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated remote attacker.",
+      "payloads": [
+        "usr_admin:admin@ruvren.app:1792840000000:<hmac_with_static_key>"
+      ],
+      "instructions": [
+        "Compute HMAC-SHA256 using hardcoded secret and send token in Authorization header."
+      ],
+      "observed_result": "Server accepts forged token as authentic."
+    },
+    "remediation": {
+      "strategy": "Fail closed in production if secret is missing; generate high-entropy random key per process in development."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "low",
+        "reason": "Requires deployment without explicit environment secret."
+      },
+      "impact": {
+        "score": "critical",
+        "reason": "Enables arbitrary user impersonation across the platform."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Verified that tokens forged with static string passed token validation."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "auth-infinite-grace-trial-abuse",
+    "title": "Repeated Grace Period Abuse Allowing Indefinite Pro Access",
+    "description": "Authenticated users could repeatedly call POST /api/auth/grace every 24 hours to renew their 24-hour Pro trial indefinitely without ever paying for a subscription.",
+    "root_cause": "src/app/api/auth/grace/route.ts had no check on whether a grace period had already been granted to the user.",
+    "intended_behavior": "Users with existing Pro status or who have already redeemed a grace trial must be rejected from initiating additional trials.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/auth/grace/route.ts",
+        "line": 17,
+        "scope": "POST",
+        "description": "User requests 24h grace trial access."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/auth/grace/route.ts",
+        "line": 50,
+        "scope": "POST",
+        "description": "Endpoint granted trial without verifying previous trial history."
+      },
+      {
+        "kind": "sink",
+        "file": "src/lib/admin-data.ts",
+        "line": 1066,
+        "scope": "grantGracePro",
+        "description": "Database updates proExpiresAt extending Pro access for 24 hours."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/app/api/auth/grace/route.ts",
+        "line": 50,
+        "description": "No verification that profile.proExpiresAt or trial flag was previously set."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Authenticated student user."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Authenticated student user seeking free Pro access.",
+      "payloads": [
+        "{}"
+      ],
+      "instructions": [
+        "Send POST /api/auth/grace once every 24 hours."
+      ],
+      "observed_result": "User receives continuous free Pro access indefinitely."
+    },
+    "remediation": {
+      "strategy": "Verify that user has neither active Pro nor a recorded previous trial expiration before granting grace period."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Trivially automatable with a daily cron request."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Allows bypassing paywall and accessing premium features indefinitely without payment."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Verified that API route lacked any check for prior trial grants."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "auth-passwordless-login-bypass",
+    "title": "Authentication Bypass on Passwordless and OAuth Accounts via Student Login",
+    "description": "An attacker can authenticate as any student user whose account was created without a password (such as via Google OAuth or device linking) by submitting their email address to POST /api/auth/login without providing a password.",
+    "root_cause": "loginStudentUser in src/lib/user-auth.ts wrapped the password check in `if (dbUser.passwordHash)`, so accounts with null passwordHash completely bypassed password verification.",
+    "intended_behavior": "Password-based login must reject accounts that do not have a password configured and require OAuth or explicit password setup.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/auth/login/route.ts",
+        "line": 6,
+        "scope": "POST",
+        "description": "Public login endpoint receives email without password in request body."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/lib/user-auth.ts",
+        "line": 428,
+        "scope": "loginStudentUser",
+        "description": "Conditional check `if (dbUser.passwordHash)` evaluates to false when passwordHash is null, skipping verification."
+      },
+      {
+        "kind": "sink",
+        "file": "src/lib/user-auth.ts",
+        "line": 448,
+        "scope": "loginStudentUser",
+        "description": "Unauthenticated user receives signed session token granting full account access."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/lib/user-auth.ts",
+        "line": 428,
+        "description": "Code only verified password if passwordHash was truthy, allowing null hashes to authenticate without password."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "data_state",
+        "description": "Target account was created via OAuth or device registration and has passwordHash set to null."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated remote attacker.",
+      "payloads": [
+        "{\"email\": \"victim@univ.edu.eg\"}"
+      ],
+      "instructions": [
+        "Send HTTP POST to /api/auth/login with victim's email and omitted password."
+      ],
+      "observed_result": "Server returns 200 OK with valid session token and sets authentication cookie."
+    },
+    "remediation": {
+      "strategy": "Require passwordHash to be present on the account and verify non-empty password, rejecting passwordless accounts from direct password login."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Endpoint is public and requires only knowledge of a victim student's email."
+      },
+      "impact": {
+        "score": "critical",
+        "reason": "Complete account takeover of any OAuth-registered student account."
+      },
+      "overall_severity": "critical"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Vulnerability reproduced and proven with automated regression test."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "auth-session-sync-privilege-escalation",
+    "title": "Privilege Escalation to Lifetime Pro via Self-Healing User Restoration in Auth Me Route",
+    "description": "An attacker can grant themselves arbitrary subscription tiers (including lifetime Pro) by submitting forged or client-provided isPro, proPlan, and proExpiresAt fields in POST /api/auth/me during user restoration.",
+    "root_cause": "restoreOrUpsertUser accepted and persisted client-provided entitlement properties (isPro, proPlan, proExpiresAt) when creating a restored user row.",
+    "intended_behavior": "Client-submitted entitlement flags must be ignored during session restoration; subscriptions must be derived exclusively from verified server-side orders and transactions.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/auth/me/route.ts",
+        "line": 118,
+        "scope": "POST",
+        "description": "Client syncs session with user payload containing client-asserted isPro and proPlan."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/auth/me/route.ts",
+        "line": 136,
+        "scope": "POST",
+        "description": "Handler forwards unvalidated client isPro and proPlan into restoreOrUpsertUser."
+      },
+      {
+        "kind": "sink",
+        "file": "src/lib/user-auth.ts",
+        "line": 223,
+        "scope": "restoreOrUpsertUser",
+        "description": "Database user row is created with isPro: true and client-provided proPlan."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/lib/user-auth.ts",
+        "line": 223,
+        "description": "Row creation used `isPro: Boolean(user.isPro)` directly from client session data."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "authentication_level",
+        "description": "Caller possesses a valid student session token."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Authenticated student user on free tier.",
+      "payloads": [
+        "{\"token\": \"<token>\", \"user\": {\"isPro\": true, \"proPlan\": \"annual\"}}"
+      ],
+      "instructions": [
+        "Send POST /api/auth/me with client data claiming isPro: true."
+      ],
+      "observed_result": "Account is restored with Pro entitlements without paying."
+    },
+    "remediation": {
+      "strategy": "Disallow client-asserted entitlement fields in restoreOrUpsertUser, defaulting all restored rows to free status until verified by orders."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Requires authenticated session and knowledge of internal sync format."
+      },
+      "impact": {
+        "score": "high",
+        "reason": "Bypasses all payment gates and grants unearned Pro subscription features."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Source inspection confirms client data was directly written to DB user row."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "injection-edge-tts-ssml",
+    "title": "Unescaped Voice Parameter Injection in Edge TTS SSML Synthesis",
+    "description": "The POST /api/tts endpoint took user-supplied voice and lang parameters and concatenated them directly into an SSML XML document without XML escaping or character validation, allowing SSML tag injection.",
+    "root_cause": "ssml() helper in src/app/api/tts/route.ts only escaped the text body while leaving voice and lang unescaped.",
+    "intended_behavior": "All SSML parameters must be XML-escaped and validated against an alphanumeric allowlist.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/tts/route.ts",
+        "line": 28,
+        "scope": "POST",
+        "description": "Endpoint accepts untrusted JSON body with voice parameter."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/tts/route.ts",
+        "line": 49,
+        "scope": "POST",
+        "description": "Raw voice string is passed to ssml() helper."
+      },
+      {
+        "kind": "sink",
+        "file": "src/app/api/tts/route.ts",
+        "line": 23,
+        "scope": "ssml",
+        "description": "String interpolation creates malformed or injected XML sent to upstream Bing TTS."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/app/api/tts/route.ts",
+        "line": 23,
+        "description": "Interpolated voice and lang variables were not escaped with XML entity replacements."
+      }
+    ],
+    "conditions": [],
+    "execution": {
+      "attacker_perspective": "Unauthenticated remote caller.",
+      "payloads": [
+        "{\"text\": \"hello\", \"voice\": \"test'/><break time='5s'/><voice name='foo\"}"
+      ],
+      "instructions": [
+        "Send POST /api/tts with special characters in voice parameter."
+      ],
+      "observed_result": "Injected XML tags are transmitted in upstream synthesis request."
+    },
+    "remediation": {
+      "strategy": "Validate voice and lang against alphanumeric allowlists and XML-escape all SSML attributes."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "low",
+        "reason": "Requires knowledge of Microsoft Edge TTS SSML parser capabilities."
+      },
+      "impact": {
+        "score": "low",
+        "reason": "Limited to SSML interpretation issues on the TTS synthesizer."
+      },
+      "overall_severity": "low"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Verified unescaped template string interpolation in ssml function."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "oauth-csrf-state-nonce-unverified",
+    "title": "OAuth Login CSRF via Unvalidated State Nonce in Google Callback",
+    "description": "The Google OAuth callback endpoint parsed the state parameter to extract returnUrl and deviceId but failed to verify the cryptographic nonce against the ruvren_oauth_state cookie, enabling OAuth login CSRF.",
+    "root_cause": "src/app/api/auth/google/callback/route.ts omitted comparison between stateStr nonce and the ruvren_oauth_state cookie.",
+    "intended_behavior": "The callback must strictly verify that the nonce in the state parameter matches the value stored in the secure HTTP-only state cookie.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 6,
+        "scope": "GET",
+        "description": "OAuth callback receives state and authorization code."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 28,
+        "scope": "GET",
+        "description": "State JSON decoded but nonce field was never checked against cookie."
+      },
+      {
+        "kind": "sink",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 100,
+        "scope": "GET",
+        "description": "User is authenticated and session established without CSRF protection."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 28,
+        "description": "No check comparing decoded.nonce with req.cookies.get('ruvren_oauth_state')."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "user_interaction",
+        "description": "Victim clicks an attacker-provided OAuth callback link."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Remote attacker targeting authenticated users.",
+      "payloads": [
+        "https://ruvren.app/api/auth/google/callback?code=<attacker_code>&state=<attacker_state>"
+      ],
+      "instructions": [
+        "Initiate Google OAuth, capture authorization code, and lure victim to execute callback."
+      ],
+      "observed_result": "Victim's browser is logged into attacker's account."
+    },
+    "remediation": {
+      "strategy": "Verify decoded state nonce against ruvren_oauth_state cookie and reject on mismatch."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Requires social engineering victim into opening crafted link."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Login CSRF allows linking accounts or session fixation."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Source code clearly showed absence of nonce cookie check."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "oauth-token-url-query-leakage",
+    "title": "Session Token Leakage via URL Query Parameter in OAuth Redirect",
+    "description": "After successful OAuth authentication, the session token was appended as a query parameter (token=...) in the HTTP 302 redirect destination, exposing it to browser history, server logs, and HTTP Referer headers.",
+    "root_cause": "src/app/api/auth/google/callback/route.ts explicitly added authResult.token to destination searchParams.",
+    "intended_behavior": "Session authentication should be delivered exclusively via secure, HttpOnly cookies without exposing raw tokens in redirect URLs.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 100,
+        "scope": "GET",
+        "description": "OAuth login succeeds and generates JWT session token."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 117,
+        "scope": "GET",
+        "description": "Token is serialized into query parameter of redirect URL."
+      },
+      {
+        "kind": "sink",
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 120,
+        "scope": "GET",
+        "description": "Browser is redirected with sensitive session token in address bar."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/app/api/auth/google/callback/route.ts",
+        "line": 117,
+        "description": "`dest.searchParams.set('token', authResult.token)` explicitly leaked token in URL."
+      }
+    ],
+    "conditions": [],
+    "execution": {
+      "attacker_perspective": "Observer of network logs, browser history, or referer headers.",
+      "payloads": [
+        "/?auth_success=google&token=<session_token>"
+      ],
+      "instructions": [
+        "Complete Google OAuth flow and observe redirect URL."
+      ],
+      "observed_result": "Session token visible in URL address bar and access logs."
+    },
+    "remediation": {
+      "strategy": "Remove token from searchParams and rely exclusively on HttpOnly session cookie."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "high",
+        "reason": "Occurred unconditionally on every Google OAuth sign-in."
+      },
+      "impact": {
+        "score": "medium",
+        "reason": "Token leakage leads to session hijacking via logs or referrer leakage."
+      },
+      "overall_severity": "medium"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Confirmed directly by inspection of redirect searchParams construction."
+    }
+  },
+  {
+    "verdict": "confirmed",
+    "fingerprint": "payment-geidea-webhook-verification-bypass",
+    "title": "Server Payment Verification Bypass in Geidea Webhook Handler",
+    "description": "An attacker can trigger unverified order approval and Pro entitlement activation by sending a spoofed Geidea webhook containing a sessionId without merchantReferenceId, which skipped server-side verification.",
+    "root_cause": "src/app/api/webhooks/geidea/route.ts only called queryGeideaOrderByReference when merchantReferenceId was present, allowing sessionId-only requests to match and approve orders without verification.",
+    "intended_behavior": "All payment webhook approvals must require merchantReferenceId and be verified directly against Geidea's API and verify matching transaction amounts before approving.",
+    "trace": [
+      {
+        "kind": "entrypoint",
+        "file": "src/app/api/webhooks/geidea/route.ts",
+        "line": 20,
+        "scope": "POST",
+        "description": "Webhook endpoint accepts unauthenticated JSON payload."
+      },
+      {
+        "kind": "propagation",
+        "file": "src/app/api/webhooks/geidea/route.ts",
+        "line": 41,
+        "scope": "POST",
+        "description": "Verification check `if (merchantReferenceId)` is skipped when only sessionId is sent."
+      },
+      {
+        "kind": "sink",
+        "file": "src/app/api/webhooks/geidea/route.ts",
+        "line": 90,
+        "scope": "POST",
+        "description": "Order is marked APPROVED and user is granted Pro status without gateway confirmation."
+      }
+    ],
+    "evidence": [
+      {
+        "file": "src/app/api/webhooks/geidea/route.ts",
+        "line": 41,
+        "description": "Server query was wrapped in conditional check that was skipped if merchantReferenceId was absent."
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "data_state",
+        "description": "Order exists in PENDING state with stripeSessionId recorded."
+      }
+    ],
+    "execution": {
+      "attacker_perspective": "Unauthenticated remote attacker.",
+      "payloads": [
+        "{\"responseCode\": \"000\", \"sessionId\": \"<pending_session_id>\"}"
+      ],
+      "instructions": [
+        "Send POST to /api/webhooks/geidea with valid sessionId and responseCode 000 without merchantReferenceId."
+      ],
+      "observed_result": "Pending order is approved and Pro access unlocked without paying."
+    },
+    "remediation": {
+      "strategy": "Mandate merchantReferenceId on all webhook events, query Geidea gateway directly, and verify that paid amount matches order amount."
+    },
+    "severity": {
+      "likelihood": {
+        "score": "medium",
+        "reason": "Requires knowing or guessing a pending order's session ID."
+      },
+      "impact": {
+        "score": "high",
+        "reason": "Financial loss through unauthorized granting of Pro subscriptions."
+      },
+      "overall_severity": "high"
+    },
+    "confidence": {
+      "score": "high",
+      "reason": "Verified by inspection of webhook conditional logic."
+    }
+  }
+]

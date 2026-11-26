@@ -1,0 +1,8 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ruvren — Recall Ring</title>
+  <desc>A review loop with a gap; a bead sits in the gap — the moment a card comes due.</desc>
+  <!-- Ring: 270-degree arc, gap spans the right side -->
+  <path d="M195.3 118.5 A68 68 0 1 1 137.5 60.7" stroke="#000" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <!-- Bead in the gap, centred on the ring radius at 45 degrees -->
+  <circle cx="176.1" cy="79.9" r="15" fill="#000"/>
+</svg>

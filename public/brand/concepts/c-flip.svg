@@ -1,0 +1,8 @@
+<svg width="256" height="256" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Ruvren — The Flip</title>
+  <desc>A solid rounded card tile with its top-right corner folded — the flip gesture, frozen mid-motion.</desc>
+  <!-- Tile: rounded rect, top-right corner cut on the fold line (true cut in the outline, one-colour safe) -->
+  <path d="M152 64 L200 112 V168 A24 24 0 0 1 176 192 H80 A24 24 0 0 1 56 168 V88 A24 24 0 0 1 80 64 Z" fill="#000"/>
+  <!-- Folded flap, offset from the cut by a 6-7 unit gap so it reads at 16px -->
+  <path d="M158 79 L158 106 L185 106 Z" fill="#000"/>
+</svg>

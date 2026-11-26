@@ -1,0 +1,12 @@
+<svg width="256" height="256" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Ruvren - Pixel</title>
+  <desc>Four cells marching in: a full square, a quarter square, a half square, and a dot - memory building toward complete recall.</desc>
+  <!-- 1 - fully known -->
+  <rect x="64" y="68" width="56" height="56" fill="#000"/>
+  <!-- 3/4 - a quarter still grey -->
+  <path d="M140 68 h56 v34 a22 22 0 0 1 -22 22 h-34 z" fill="#000"/>
+  <!-- 1/2 - half known -->
+  <rect x="64" y="146" width="56" height="28" fill="#000"/>
+  <!-- 1/4 - just a whisper -->
+  <circle cx="168" cy="174" r="13" fill="#000"/>
+</svg>
