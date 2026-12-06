@@ -1,0 +1,19 @@
+{
+  "intents": {
+    "inline:typing-subject-name-enables-the-create-button-an-040669b4": {
+      "binding": {
+        "kind": "state",
+        "path": "name",
+        "store": "app"
+      },
+      "declaredAt": 1790371802816,
+      "id": "inline:typing-subject-name-enables-the-create-button-an-040669b4",
+      "state": "bound",
+      "statement": "Typing subject name enables the create button and prepares subject creation",
+      "status": "agreed",
+      "subject": "name"
+    }
+  },
+  "subject": "name",
+  "version": 1
+}

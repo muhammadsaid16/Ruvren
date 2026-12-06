@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "name": "drive-settings-opens-the-peerjs-sync-modal",
+  "projectId": "ruvren-f0e64937",
+  "createdAt": 1791936589009,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Sync Device"
+      },
+      "args": {},
+      "action": "click",
+      "timeoutMs": 25000,
+      "page": "/settings"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Sync Device"
+      },
+      "args": {},
+      "action": "click",
+      "timeoutMs": 25000,
+      "page": "/settings"
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Generate Sync Code"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "element",
+        "query": {
+          "role": "button",
+          "name": "New code"
+        },
+        "state": "present"
+      },
+      "timeoutMs": 40000,
+      "page": "/settings"
+    }
+  ],
+  "startPath": "/settings",
+  "intent": "Settings opens the PeerJS sync modal",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/settings"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/settings"
+    }
+  ],
+  "intentId": "flow:drive-settings-opens-the-peerjs-sync-modal"
+}

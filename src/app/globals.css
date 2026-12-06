@@ -1,0 +1,988 @@
+@import "tailwindcss";
+@import "./styles/legacy-colors.css";
+@import "./styles/loading.css";
+@import "./styles/interface.css";
+/* Ruvren brand typeface: Sora (identity sheet), Arabic fallbacks for full RTL. */
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/500.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/sora/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+/* ════════════════════════════════════════════════════════════════
+   RUVREN — "QUIET INTELLIGENCE v2" DESIGN SYSTEM
+   Brand identity: Sora · #0A84FF primary · #0B1220 dark · #1E293B surface ·
+   #F8FAFC light · connection-line "knowledge flow" pattern
+   Austere precision · Instrument-panel calm · Border-based depth
+   - 4-level elevation: Canvas → Panes → Active Cards → Modals
+   - Semantic color roles: primary (focus), secondary (success), tertiary (alert)
+   - Role-based typography with JetBrains Mono for data
+   - 1px hairline borders, tight radii, restrained motion
+   - No glow effects, no neon halos, no blurred transparencies
+   ════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ─── QI v2 Core neutral surface ramp ──────────────────────────── */
+  --color-bg: #0B1220;               /* canvas — Level 0 (sheet "Dark") */
+  --color-surface: #1E293B;          /* surface container — cards, panels (sheet "Surface") */
+  --color-surface-raised: #253349;   /* surface container high — modals, elevated */
+  --color-bg-raised: #253349;        /* surface container high alias */
+  --color-surface-hover: #2d3d56;    /* surface container highest — hover/active */
+  --color-muted: #16202f;            /* surface container low — inset wells, dividers */
+  --color-fg: #F8FAFC;               /* on-surface — primary text (sheet "Light") */
+  --color-muted-fg: #b6c2d4;         /* on-surface variant — secondary text */
+  --color-outline: #8fa0b8;          /* outline — labels, metadata, borders */
+  --color-border: rgba(248, 250, 252, 0.22);
+  --color-border-strong: rgba(248, 250, 252, 0.38);
+
+  /* ─── QI v2 Semantic color roles ────────────────────────────────── */
+  /* Primary = active focus, CTAs, navigational emphasis.
+     Ruvren brand primary #0A84FF from the identity sheet. */
+  --color-primary: #7cbcff;
+  --color-primary-container: #0A84FF;
+  --color-on-primary-container: #041e3f;
+  --color-accent: #7cbcff;           /* alias for backward compat */
+  --color-accent-soft: rgba(10, 132, 255, 0.15);
+  --color-accent-fg: #041e3f;
+
+  /* Secondary = success, retention, mastery */
+  --color-secondary: #4edea3;
+  --color-secondary-container: #00a572;
+  --color-grow: #4edea3;             /* backward compat alias */
+  --color-success: #4edea3;          /* backward compat alias */
+
+  /* Tertiary = warnings, urgency, alerts */
+  --color-tertiary: #ffb3ad;
+  --color-tertiary-container: #ff5451;
+  --color-warning: #ffb3ad;          /* backward compat alias */
+
+  /* Error = failure, lapses, destructive */
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-danger: #ffb4ab;           /* backward compat alias */
+
+  /* Utility signals */
+  --color-flow: #7cbcff;            /* progress / active session (maps to primary) */
+  --color-info: #60A5FA;
+  /* Ink for a saturated danger/secondary/accent FILL. Dark themes fill with the
+     light pastel, so the ink is the canvas; light themes fill with a dark red or
+     green, so they flip it to white (see the light/paper blocks). */
+  --color-on-color: #0B1220;
+  /* `text-on-primary` was referenced 26 times with NO --color-on-primary anywhere,
+     so Tailwind emitted no rule and the label inherited whatever colour its parent
+     had — on a light primary fill in a dark theme that is light-on-light, the same
+     wash-out as text-white. Light themes flip --color-on-color to white, and this
+     follows. */
+  --color-on-primary: var(--color-on-color);
+  --color-on-accent: var(--color-on-color);
+  --color-on-secondary: var(--color-on-color);
+  --color-on-error: var(--color-on-color);
+
+  /* Premium / attention gold — the crown, lock and Pro accents. This is a BRAND
+     accent, not a status: a locked feature is not a warning, so it stays gold on
+     every theme instead of taking --color-tertiary. Light themes darken it so the
+     badge keeps clearing AA on a pale tint (it measured ~1.6:1 as amber-400). */
+  --color-premium: #FBBF24;
+  --color-premium-strong: #F59E0B;
+
+  /* Solid surfaces */
+  --color-glass: #1E293B;
+  --color-glass-border: rgba(248, 250, 252, 0.22);
+
+  /* Subject badge pastels */
+  --color-badge-lavender: #C084FC;
+  --color-badge-yellow: #F5B544;
+  --color-badge-rose: #FDA4AF;
+  --color-badge-mint: #6EE7B7;
+  --color-badge-sky: #7DD3FC;
+
+  /* ─── QI v2 Typography — role-based ─────────────────────────────── */
+  --font-display: "Sora", "Inter", "Noto Sans Arabic", "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora", "Inter", "Noto Sans Arabic", "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-round: "Sora", "Plus Jakarta Sans", "Inter", "Noto Sans Arabic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  /* ─── Knowledge OS Border radius — 12px cornerstone ──────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* ─── Knowledge OS Elevation — tonal layering, no heavy shadows ── */
+  --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -2px rgba(15, 23, 42, 0.02);
+  --shadow-card-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --shadow-glow-blue: 0 4px 14px rgba(0, 102, 255, 0.25);
+  --shadow-frosted: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(0, 102, 255, 0.06);
+
+  /* ─── Motion tokens — restrained, 150–220ms where used ──────────── */
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-loader: loader-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   QI v2 TYPOGRAPHY — role-based type scale
+   ════════════════════════════════════════════════════════════════ */
+@theme {
+  --text-display: 2.75rem;
+  --text-headline-lg: 2rem;
+  --text-headline-md: 1.5rem;
+  --text-headline-sm: 1.25rem;
+  --text-title-md: 1rem;
+  --text-body-lg: 1rem;
+  --text-body-md: 0.875rem;
+  --text-body-sm: 0.8125rem;
+  --text-label-md: 0.75rem;
+  --text-label-sm: 0.6875rem;
+  --text-label-code: 0.8125rem;
+  --text-label-metric: 0.75rem;
+  --text-label-keybinding: 0.6875rem;
+
+  /* Legacy fluid scale (kept for compat, overridden by role tokens) */
+  --text-xs: clamp(0.70rem, 0.64rem + 0.30vw, 0.875rem);
+  --text-sm: clamp(0.80rem, 0.74rem + 0.30vw, 1rem);
+  --text-base: clamp(0.95rem, 0.86rem + 0.42vw, 1.125rem);
+  --text-lg: clamp(1.05rem, 0.93rem + 0.55vw, 1.25rem);
+  --text-xl: clamp(1.20rem, 1.00rem + 0.95vw, 1.50rem);
+  --text-2xl: clamp(1.40rem, 1.15rem + 1.20vw, 2rem);
+  --text-3xl: clamp(1.70rem, 1.30rem + 1.90vw, 2.50rem);
+  --text-4xl: clamp(2.00rem, 1.40rem + 2.90vw, 3.50rem);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   QI v2 SPACING — tighter, more precise
+   ════════════════════════════════════════════════════════════════ */
+@theme {
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --gutter: 1.5rem;
+  --margin: 2rem;
+
+  /* Legacy fluid spacing (kept for compat) */
+  --space-3xs: clamp(0.20rem, 0.16rem + 0.20vw, 0.375rem);
+  --space-2xs: clamp(0.30rem, 0.26rem + 0.20vw, 0.50rem);
+  --content-max: min(100% - 1.25rem, 80rem);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   KEYFRAMES — preserved from v3
+   ════════════════════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+
+@keyframes loader-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); }
+}
+
+/* ─── Word-rise: one-shot staggered subtitle entrance (CSS only) ── */
+.word-rise {
+  display: inline-block;
+  animation: word-rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes word-rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Heading reveal: subtle one-shot rise ── */
+.heading-reveal {
+  animation: heading-reveal-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes heading-reveal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Due-banner attention pulse (token-driven) */
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 40%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 0%, transparent); }
+}
+
+/* ─── Route transition ─────────────────────────────────────────── */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SURFACE SYSTEM — QI v2 4-level elevation model
+   Level 0 (Canvas): root workspace bg
+   Level 1 (Panes): sidebars, navigation panels
+   Level 2 (Active Cards): content cards, editors
+   Level 3 (Modals): dialogs, command palettes
+   ════════════════════════════════════════════════════════════════ */
+
+/* When wallpaper is active, body background allows wallpaper to show through */
+html[data-wallpaper-active="true"] body {
+  background-color: transparent !important;
+}
+
+/* Overall UI layer opacity controller — controls whole UI opacity excluding site background */
+.ui-layer {
+  opacity: var(--ui-alpha, 1);
+  transition: opacity 0.15s ease;
+}
+
+/* ─── Installed app: title-bar strip ──────────────────────────────
+   The manifest asks for `window-controls-overlay`, which lets an installed copy
+   paint under its title bar instead of showing a separate browser strip. That
+   only reads as "no bar" if the app leaves the strip the OS buttons float in
+   empty: without it the window controls land on top of the sidebar. The element
+   is `display: none` in a plain tab, so nothing changes there.
+   `-webkit-app-region: drag` keeps that strip usable for moving the window. */
+.wco-titlebar { display: none; }
+@media (display-mode: window-controls-overlay) {
+  .wco-titlebar {
+    display: block;
+    height: env(titlebar-area-height, 0px);
+    -webkit-app-region: drag;
+  }
+}
+
+/* ─── Progress fill ────────────────────────────────────────────────
+   Animate with `transform: scaleX()` and set the fill's width to 100%, never
+   `width` in a transition. `width` is a layout property, so every frame
+   re-runs layout and paint for the fill and reflows its track — the bar
+   stutters while it moves. scaleX stays on the compositor and reads the same.
+
+   The fill keeps its own `rounded-full`, so scaling slightly flattens the cap
+   at low percentages. That is a fair trade for these bar heights (4px and
+   8px), where the distortion is well under a pixel. */
+@utility progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[dir="rtl"] .progress-fill { transform-origin: right center; }
+
+/* ─── Press feedback ───────────────────────────────────────────────
+   `:active` fires the moment a pointer goes DOWN, not on click, so a pressed
+   control acknowledges the touch at the lowest latency available — the
+   "response" principle. This utility owns the whole transition so it cannot
+   fight an element's own `transition-*` class; drop those when using it.
+
+   The property list is explicit rather than `all`, so a colour change never
+   drags in layout properties, and the scale is transform-only so it stays on
+   the compositor. Pair it with Tailwind's `active:scale-[0.96]`. */
+@utility pressable {
+  transition-property: transform, color, background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Level 2 — Standard surface card (Knowledge OS: white + hairline + tonal lift) */
+@utility glass {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Level 3 — Frosted floating overlay (Knowledge OS L3) */
+@utility glass-raised {
+  background: color-mix(in srgb, var(--color-surface-raised) 75%, transparent);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: var(--shadow-frosted);
+}
+
+/* Knowledge OS — frosted bar + clean card hover */
+@utility frosted-bar {
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--color-border);
+}
+@utility card-clean-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms, box-shadow 200ms;
+}
+.card-clean-hover:hover {
+  border-color: #BFDBFE;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+@utility academic-chip {
+  background: rgba(0, 102, 255, 0.06);
+  color: #0066FF;
+  border: 1px solid rgba(0, 102, 255, 0.15);
+}
+@utility citation-card {
+  background: #F8FAFC;
+  border-left: 3px solid #0066FF;
+}
+
+/* Level 0/1 — Inset well: inputs, fields, recessed areas */
+@utility glass-inset {
+  background: var(--color-muted);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+/* Primary ring for selected / focus-within — 1px border, no glow */
+@utility glow-accent {
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+/* Legacy class kept for any remaining reference — static, no breathing */
+.focus-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+}
+
+/* ─── Spotlight card — subtle radial on hover only ──────────────── */
+.spotlight-card { position: relative; }
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    340px circle at var(--sx, 50%) var(--sy, 50%),
+    color-mix(in srgb, var(--color-primary) 5%, transparent),
+    transparent 65%
+  );
+}
+.spotlight-card:hover::after { opacity: 1; }
+
+/* ─── Modal pop ─────────────────────────────────────────────────── */
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-pop {
+  animation: modal-pop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+/* ─── True-3D flashcard flip ──────────────────────────────────────
+   Rotation is owned by SwipeFlipCard (src/components/swipe-flip-card.tsx)
+   as a MotionValue, NOT by a CSS transition or an attribute selector. Both
+   were wrong for the same reason: they are uninterruptible. A fixed 600ms
+   transition has to run to completion, so grabbing a half-turned card and
+   pushing it back made the flip feel like it ignored you, and a transition on
+   transform also fights 1:1 drag tracking by lagging the pointer by up to
+   600ms. `data-flipped` is still emitted for styling/debug hooks only. */
+.flip-scene { perspective: 1600px; }
+.flip-card { transform-style: preserve-3d; }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* The faces are stacked in a single grid cell by SwipeFlipCard (both are
+   `col-start-1 row-start-1`), so this only turns the back away — it must NOT be
+   absolutely positioned, or it would escape the cell and the card could no
+   longer grow to fit a long answer. */
+.flip-back { transform: rotateY(180deg); }
+
+/* ─── Media surfaces: pin the dark ramp ───────────────────────────
+   A surface that paints its chrome on top of a photo or a video instead of on
+   the theme canvas — focus mode's timer card, pills and vignette, and the
+   dialogs it portals to <body> — was authored against the dark ramp:
+   `bg-black/25` for the veil, `text-white` for the ink, `text-emerald-300` for
+   the accents.
+
+   The Tailwind name aliases in the @theme block above rewrite exactly those
+   names to theme tokens (`--color-black` → `--color-bg`, `--color-white` →
+   `--color-fg`), which is right for a card sitting on the canvas and wrong
+   here. On `light`/`paper` `bg-black/25` resolved to a near-white film
+   (oklab(0.98 / 0.25)), the `from-black/80 … to-black/70` vignette became a
+   white wash that brightened the wallpaper instead of dimming it, the clock ink
+   went dark navy, and the timer measured 2.07:1 against its own card where the
+   dark themes measure 16.1:1. Re-declaring the ramp inside this subtree
+   restores the authored look on all 12 themes without touching a class name.
+
+   Re-declaring is mandatory, not belt-and-braces: a custom property whose value
+   contains var() is substituted where it is DECLARED, so the copies inherited
+   from :root already hold the active theme's values and cannot follow the ramp
+   set below them. Every alias this subtree reads has to be re-declared here,
+   and media-surface-pin.test.ts scans the focus page and fails when one is
+   missing — or when a value drifts from the root @theme block. */
+.on-media {
+  /* The dark neutral ramp, copied from the root @theme block. */
+  --color-bg: #0B1220;
+  --color-surface: #1E293B;
+  --color-surface-raised: #253349;
+  --color-bg-raised: #253349;
+  --color-surface-hover: #2d3d56;
+  --color-muted: #16202f;
+  --color-fg: #F8FAFC;
+  --color-muted-fg: #b6c2d4;
+  --color-outline: #8fa0b8;
+  --color-border: rgba(248, 250, 252, 0.22);
+  --color-border-strong: rgba(248, 250, 252, 0.38);
+  --color-glass: #1E293B;
+  --color-glass-border: rgba(248, 250, 252, 0.22);
+
+  /* Literal on purpose: these two are the veil and the ink over a photo, not
+     the canvas and the text on it, so no theme may move them. */
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+
+  /* The accents the focus chrome lights up with, at their dark-ramp values —
+     the light-theme versions (#047857) are dark ink and vanish on this glass. */
+  --color-success: #4edea3;
+  --color-grow: #4edea3;
+
+  /* Palette-family aliases this subtree reads (bg-zinc-950, text-emerald-300). */
+  --color-zinc-950: var(--color-bg);
+  --color-zinc-900: var(--color-surface);
+  --color-emerald-300: var(--color-success);
+  --color-emerald-400: var(--color-success);
+  --color-emerald-500: var(--color-success);
+  --color-emerald-600: var(--color-success);
+  --color-green-400: var(--color-grow);
+  --color-green-500: var(--color-grow);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   THEME PRESETS (2) — Obsidian & Light
+   Each theme sets: primary, secondary, tertiary, and their containers.
+   Dark themes share the neutral ramp; light themes override it.
+   ════════════════════════════════════════════════════════════════ */
+
+/* OBSIDIAN — Deep Midnight Obsidian (Google Stitch dark) */
+[data-theme="obsidian"] {
+  color-scheme: dark;
+  --shadow-card: 0 2px 8px -4px rgb(0 0 0 / 24%);
+  --shadow-card-hover: 0 8px 24px -12px rgb(0 0 0 / 38%);
+  --color-bg: #0c111b;
+  --color-surface: #141c2b;
+  --color-surface-raised: #1b2538;
+  --color-bg-raised: #1b2538;
+  --color-surface-hover: #1e293b;
+  --color-muted: #0f172a;
+  --color-fg: #f1f5f9;
+  --color-muted-fg: #a6b4c8;
+  --color-outline: #94a3b8;
+  --color-border: #293448;
+  --color-border-strong: #42516b;
+  --color-glass: #111827;
+  --color-glass-border: #1e293b;
+  --color-primary: #818cf8;
+  --color-primary-container: #5a5cf5;
+  --color-on-primary-container: #ffffff;
+  --color-accent: #5a5cf5;
+  --color-accent-soft: rgba(99, 102, 241, 0.15);
+  --color-accent-fg: #ffffff;
+  --color-flow: #6366f1;
+  --color-secondary: #10b981;
+  --color-secondary-container: #059669;
+  --color-grow: #10b981;
+  --color-success: #10b981;
+  --color-tertiary: #fca5a5;
+  --color-tertiary-container: #f43f5e;
+  --color-warning: #fca5a5;
+  --color-danger: #fca5a5;
+  --color-error: #fca5a5;
+  --color-info: #818cf8;
+  --font-sans: "Inter", "Sora", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: "Inter", "Sora", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+/* LIGHT — Knowledge OS (Stitch: #F8FAFC canvas, #0066FF cobalt) */
+[data-theme="light"] {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-bg-raised: #EFF4FF;
+  --color-surface-hover: #F1F5F9;
+  --color-muted: #F1F5F9;
+  --color-fg: #0F172A;
+  --color-muted-fg: #526176;
+  --color-outline: #475569;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-primary: #0066FF;
+  --color-primary-container: #0066FF;
+  --color-on-primary-container: #ffffff;
+  --color-accent: #0066FF;
+  --color-accent-soft: rgba(0, 102, 255, 0.06);
+  --color-accent-fg: #ffffff;
+  --color-secondary: #047857;
+  --color-secondary-container: #10b981;
+  --color-grow: #047857;
+  --color-success: #047857;
+  --color-tertiary: #dc2626;
+  --color-tertiary-container: #ef4444;
+  --color-warning: #dc2626;
+  --color-flow: #0066FF;
+  --color-danger: #BE123C;
+  --color-error: #BE123C;
+  --color-info: #2563EB;
+  --color-glass: #FFFFFF;
+  --color-glass-border: #E2E8F0;
+  /* Light themes fill danger/success with a DARK red/green, so the ink on those
+     fills is white — the dark-theme default of #0B1220 measured 2.96:1. */
+  --color-on-color: #FFFFFF;
+  /* Premium gold, darkened for a pale canvas (7.09:1 on white, not 1.6:1). */
+  --color-premium: #92400E;
+  --color-premium-strong: #B45309;
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(0, 102, 255, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(37, 99, 235, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 50% 10%, rgba(219, 234, 254, 0.5) 0%, transparent 60%);
+}
+
+/* ─── Tailwind color-name aliases (legacy class compat) ──────────
+   ~450 call sites use the stock Tailwind palette (amber-500, emerald-400,
+   purple-500, …). Aliasing each family to a live theme token is what makes the
+   whole app recolour with the theme — before this, 448 of 533 colour utilities
+   (84%) stayed frozen on Tailwind's defaults whichever theme was active, so the
+   Pro badge, upgrade CTAs and admin accents ignored every theme.
+
+   Families map by MEANING, not by hue:
+     amber            → premium  (this app's gold: crowns, locks, Pro, attention)
+     emerald, green   → success / retention
+     red              → error / lapses
+     purple/violet/indigo/pink → primary (brand flourish, gradients)
+     cyan/sky/blue    → info (data + chart accents)
+     orange           → tertiary container
+     zinc, slate      → the neutral ramp
+   Genuine warnings use the warning/tertiary tokens directly. */
+@theme {
+  --color-black: var(--color-bg);
+  --color-white: var(--color-fg);
+  /* Modal / overlay backdrops. `--color-black` cannot serve here because it doubles
+     as "text on a light fill" (it aliases --color-bg): bg-black/75 resolved to
+     oklab(0.98 / .75) on light themes and washed the page out instead of dimming
+     it. Backdrops read this one, which is literal black on every theme. */
+  --color-scrim: #000000;
+  /* shadcn-style name still used in 11 places (panels, the command palette, the
+     selection toolbar) — with no --color-card declared, Tailwind dropped bg-card
+     entirely, so a floating toolbar rendered with no background at all. */
+  --color-card: var(--color-surface);
+
+  /* Neutral ramp */
+  --color-zinc-950: var(--color-bg);
+  --color-zinc-900: var(--color-surface);
+  --color-zinc-800: var(--color-border);
+  --color-zinc-700: var(--color-border);
+  --color-zinc-600: var(--color-muted-fg);
+  --color-zinc-500: var(--color-muted-fg);
+  --color-zinc-400: var(--color-muted-fg);
+  --color-zinc-300: var(--color-muted-fg);
+  --color-zinc-200: var(--color-fg);
+  --color-zinc-100: var(--color-fg);
+  --color-slate-950: var(--color-bg);
+  --color-slate-900: var(--color-surface);
+  --color-slate-800: var(--color-muted);
+  --color-slate-700: var(--color-border);
+  --color-slate-600: var(--color-muted-fg);
+  --color-slate-400: var(--color-muted-fg);
+  --color-slate-300: var(--color-fg);
+
+  /* Brand gold → premium */
+  --color-amber-200: var(--color-premium);
+  --color-amber-300: var(--color-premium);
+  --color-amber-400: var(--color-premium);
+  --color-amber-500: var(--color-premium-strong);
+  --color-amber-600: var(--color-premium-strong);
+  --color-amber-700: var(--color-premium-strong);
+
+  /* Success / retention */
+  --color-green-400: var(--color-grow);
+  --color-green-500: var(--color-grow);
+  --color-emerald-300: var(--color-success);
+  --color-emerald-400: var(--color-success);
+  --color-emerald-500: var(--color-success);
+  --color-emerald-600: var(--color-success);
+
+  /* Error / lapses */
+  --color-red-300: var(--color-danger);
+  --color-red-400: var(--color-danger);
+  --color-red-500: var(--color-danger);
+
+  /* Primary flourish */
+  --color-purple-300: var(--color-primary);
+  --color-purple-400: var(--color-primary);
+  --color-purple-500: var(--color-primary);
+  --color-purple-600: var(--color-primary);
+  --color-violet-500: var(--color-primary);
+  --color-indigo-500: var(--color-primary);
+  --color-pink-500: var(--color-primary);
+
+  /* Informational / data */
+  --color-blue-400: var(--color-info);
+  --color-blue-500: var(--color-flow);
+  --color-cyan-300: var(--color-info);
+  --color-cyan-400: var(--color-info);
+  --color-cyan-500: var(--color-info);
+  --color-sky-500: var(--color-info);
+
+  /* Recessed *-950/xx tint panels */
+  --color-cyan-950: var(--color-surface);
+  --color-emerald-950: var(--color-surface);
+  --color-purple-950: var(--color-surface);
+
+  /* Warm accent */
+  --color-orange-500: var(--color-tertiary-container);
+
+  /* Legacy yellow */
+  --color-yellow-300: var(--color-accent);
+  --color-yellow-400: var(--color-accent);
+  --color-yellow-500: var(--color-accent);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ════════════════════════════════════════════════════════════════ */
+
+* {
+  font-family: var(--font-sans);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary-container);
+}
+
+/* ─── Interface opacity ────────────────────────────────────────── */
+:root {
+  --ui-alpha: 1;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+@utility rise-in {
+  animation: var(--animate-rise);
+}
+
+/* ─── Global select/option theming ─────────────────────────────── */
+select {
+  background-color: var(--color-muted);
+  color: var(--color-fg);
+}
+select option {
+  background-color: var(--color-surface-raised);
+  color: var(--color-fg);
+}
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Markdown rendering (notes + card backs) ──────────────────── */
+.md-p { margin: 0.5rem 0; line-height: 1.8; }
+.md-h { font-weight: 700; letter-spacing: -0.01em; margin: 1rem 0 0.5rem; line-height: 1.25; }
+.md-h1 { font-size: 1.5rem; }
+.md-h2 { font-size: 1.25rem; }
+.md-h3 { font-size: 1.1rem; }
+.md-h4, .md-h5, .md-h6 { font-size: 1rem; }
+.md-ul, .md-ol { margin: 0.5rem 0 0.5rem 1.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
+[dir="rtl"] .md-ul, [dir="rtl"] .md-ol { margin: 0.5rem 1.25rem 0.5rem 0; }
+.md-ul { list-style: disc; }
+.md-ol { list-style: decimal; }
+.md-ul li, .md-ol li { line-height: 1.5; }
+.md-quote { border-left: 3px solid var(--color-primary); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.5rem 0; color: var(--color-muted-fg); }
+[dir="rtl"] .md-quote { border-left: none; border-right: 3px solid var(--color-primary); padding: 0.25rem 0.75rem 0.25rem 0; }
+.md-pre { background: var(--color-muted); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 0.75rem; overflow-x: auto; margin: 0.5rem 0; }
+.md-pre code, .md-code { font-family: var(--font-mono); font-size: 0.85em; }
+.md-code { background: var(--color-muted); padding: 0.1rem 0.35rem; border-radius: 4px; }
+.md-pre code { background: transparent; padding: 0; }
+.md-link { color: var(--color-primary); text-decoration: underline; }
+.md-link:hover { opacity: 0.8; }
+
+/* ─── JetBrains Mono for all digits & counts ───────────────────── */
+p.font-mono,
+.font-mono,
+[class*="font-mono"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Global keyboard focus ring (WCAG 2.4.7) ─────────────────────
+   Visible only for keyboard / AT users. Accent-tinted, 2px, offset. */
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* ─── Expanded hit area for small visual controls ──────────────── */
+.hit-target {
+  padding: 12px;
+  margin: -12px;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── Reduced motion (manual toggle + OS preference) ─────────────
+   Reduced motion is not "no feedback" — it is a gentler equivalent. The
+   previous blanket `transition-duration: 0.01ms !important` removed colour and
+   opacity fades too, and those are not vestibular triggers: they are how a
+   control shows that it changed. So movement is removed outright while short
+   opacity/colour transitions are kept as the substitute.
+
+   Declarative loops still stop (iteration-count 1). An endless pulse is motion
+   the reader cannot opt out of, and "runs once" is how the shimmer and the
+   pulse-dot land in a static end state instead of freezing mid-cycle. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color, fill, stroke !important;
+    transition-duration: 120ms !important;
+  }
+  .skeleton { animation: none; }
+  .skeleton::after { display: none !important; animation: none !important; }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-property: opacity, color, background-color, border-color, fill, stroke !important;
+  transition-duration: 120ms !important;
+}
+[data-reduced-motion="true"] .skeleton::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* ─── Reduced transparency ───────────────────────────────────────
+   Translucency is the one material cue that can push text under the WCAG
+   contrast floor, so when the OS asks for less of it the surfaces go solid
+   instead of merely frostier. Off by default — the Quiet Intelligence palette
+   is opaque by design, so this ensures all blurred layers and translucent cards
+   across dashboard, review, and modals become solid opaque surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass,
+  [class*="bg-surface/"],
+  [class*="bg-card/"] {
+    background-color: var(--color-surface) !important;
+  }
+  .glass-raised,
+  [class*="bg-surface-raised/"] {
+    background-color: var(--color-surface-raised) !important;
+  }
+  .glass-inset,
+  [class*="bg-muted/"] {
+    background-color: var(--color-muted) !important;
+  }
+  [class*="bg-bg/"] {
+    background-color: var(--color-bg) !important;
+  }
+  [class*="bg-scrim/"] {
+    background-color: rgba(0, 0, 0, 0.88) !important;
+  }
+  .ui-layer {
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+  }
+  .progress-fill {
+    backdrop-filter: none !important;
+  }
+}
+
+[data-reduced-transparency="true"] *,
+[data-reduced-transparency="true"] *::before,
+[data-reduced-transparency="true"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-reduced-transparency="true"] .glass,
+[data-reduced-transparency="true"] [class*="bg-surface/"],
+[data-reduced-transparency="true"] [class*="bg-card/"] {
+  background-color: var(--color-surface) !important;
+}
+[data-reduced-transparency="true"] .glass-raised,
+[data-reduced-transparency="true"] [class*="bg-surface-raised/"] {
+  background-color: var(--color-surface-raised) !important;
+}
+[data-reduced-transparency="true"] .glass-inset,
+[data-reduced-transparency="true"] [class*="bg-muted/"] {
+  background-color: var(--color-muted) !important;
+}
+[data-reduced-transparency="true"] [class*="bg-bg/"] {
+  background-color: var(--color-bg) !important;
+}
+[data-reduced-transparency="true"] [class*="bg-scrim/"] {
+  background-color: rgba(0, 0, 0, 0.88) !important;
+}
+[data-reduced-transparency="true"] .ui-layer {
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+}
+[data-reduced-transparency="true"] .progress-fill {
+  backdrop-filter: none !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RTL (Arabic UI) — dir=rtl flips flow; this covers CSS-only bits:
+   mirrored transforms, Arabic typography, physical leftovers.
+   ════════════════════════════════════════════════════════════════ */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+[dir="rtl"] kbd,
+[dir="rtl"] .ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] body {
+  font-feature-settings: "kern" 1;
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] .font-display,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] .tracking-widest,
+[dir="rtl"] .tracking-wider { letter-spacing: 0.02em; }
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  font-family: inherit;
+  text-align: start;
+}
+[dir="rtl"] .loader-bar-fill { left: auto; right: 0; }
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE — container queries + auto-grid
+   ════════════════════════════════════════════════════════════════ */
+.cq, .card-cq, .grid-cq { container-type: inline-size; }
+.cq-card { container: card / inline-size; }
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--space-md);
+}
+.auto-grid--dense {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-sm);
+}
+.auto-grid--wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-md);
+}
+
+@container card (min-width: 380px) {
+  .cq-row { flex-direction: row; align-items: flex-start; }
+  .cq-row .cq-media { width: 42%; flex-shrink: 0; }
+}
+
+.page-gutter {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 0.6rem + 1.8vw, 3rem);
+  padding-block: clamp(1.25rem, 0.9rem + 1.2vw, 3rem);
+}
+.page-gutter:not([class*="max-w-"]) { max-width: 90rem; }
+
+@media (pointer: coarse) {
+  .tap-target { min-height: 44px; min-width: 44px; }
+}
+
+.min-dvh { min-height: 100dvh; }
+.h-dvh { height: 100dvh; }
+
+/* ════════════════════════════════════════════════════════════════
+   MODERN SLEEK SCROLLBARS (Cross-platform & Windows Customization)
+   ════════════════════════════════════════════════════════════════ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+  transition: background 0.15s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Suppress unwanted horizontal overflow */
+.no-scrollbar-x {
+  overflow-x: hidden !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Ruvren</title><g transform="translate(-35.97 -44.03) scale(1.344)" fill="none">
+  
+  <desc>Ruvren logo: a geometric R whose leg curves like a knowledge flow.</desc>
+  <!-- Master: solid black. Stroke-based variant (documented); expand strokes to outlines for cutting. -->
+  <!-- Stem -->
+  <rect x="64" y="48" width="24" height="160" rx="4" fill="#000"/>
+  <!-- Top bar -->
+  <rect x="64" y="48" width="80" height="24" rx="4" fill="#000"/>
+  <!-- Bowl: smaller radius so it no longer runs to the canvas edge -->
+  <path d="M144 48 A36 36 0 0 1 144 120" stroke="#000" stroke-width="24" fill="none" stroke-linecap="butt"/>
+  <!-- Leg: flowing curve -->
+  <path d="M136 108 Q152 152 176 208" stroke="#000" stroke-width="24" fill="none" stroke-linecap="round"/>
+</g></svg>

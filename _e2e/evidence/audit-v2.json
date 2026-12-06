@@ -1,0 +1,1113 @@
+{
+  "generatedAt": "2026-09-24T18:37:04.849Z",
+  "base": "http://localhost:3457",
+  "themes": [
+    "aurora",
+    "midnight",
+    "nebula",
+    "matrix",
+    "ember",
+    "rosewood",
+    "cyberpunk",
+    "arctic",
+    "sandstone",
+    "mono",
+    "light",
+    "paper"
+  ],
+  "issuesByType": {
+    "OVERFLOW": 1
+  },
+  "collapsedCanvases": [],
+  "canvasByTheme": {
+    "aurora": "#0b1220",
+    "midnight": "#0b1220",
+    "nebula": "#0b1220",
+    "matrix": "#0b1220",
+    "ember": "#0b1220",
+    "rosewood": "#0b1220",
+    "cyberpunk": "#0b1220",
+    "arctic": "#0b1220",
+    "sandstone": "#0b1220",
+    "mono": "#09090b",
+    "light": "#f8fafc",
+    "paper": "#faf7f2"
+  },
+  "tokensByTheme": {
+    "aurora": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#7cbcff",
+      "--color-primary-container": "#0a84ff",
+      "--color-on-primary-container": "#041e3f",
+      "--color-accent": "#7cbcff",
+      "--color-accent-fg": "#041e3f",
+      "--color-accent-soft": "#0a84ff26",
+      "--color-secondary": "#4edea3",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#60a5fa",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "midnight": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#adc6ff",
+      "--color-primary-container": "#4f46e5",
+      "--color-on-primary-container": "#dad7ff",
+      "--color-accent": "#adc6ff",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#4f46e526",
+      "--color-secondary": "#4edea3",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#818cf8",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "nebula": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#d4bfff",
+      "--color-primary-container": "#7c3aed",
+      "--color-on-primary-container": "#ede9fe",
+      "--color-accent": "#d4bfff",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#7c3aed26",
+      "--color-secondary": "#6ee7b7",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#a78bfa",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "matrix": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#6ee7b7",
+      "--color-primary-container": "#047857",
+      "--color-on-primary-container": "#ecfdf5",
+      "--color-accent": "#6ee7b7",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#05966926",
+      "--color-secondary": "#34d399",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#a7f3d0",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "ember": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#fdba74",
+      "--color-primary-container": "#c2410c",
+      "--color-on-primary-container": "#fff7ed",
+      "--color-accent": "#fdba74",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#ea580c26",
+      "--color-secondary": "#4edea3",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#fb923c",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "rosewood": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#fda4af",
+      "--color-primary-container": "#be123c",
+      "--color-on-primary-container": "#fff1f2",
+      "--color-accent": "#fda4af",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#e11d4826",
+      "--color-secondary": "#6ee7b7",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#f472b6",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "cyberpunk": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#fcee0a",
+      "--color-primary-container": "#ca8a04",
+      "--color-on-primary-container": "#12120a",
+      "--color-accent": "#fcee0a",
+      "--color-accent-fg": "#12120a",
+      "--color-accent-soft": "#ca8a0426",
+      "--color-secondary": "#4edea3",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#00e5ff",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "arctic": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#7dd3fc",
+      "--color-primary-container": "#0369a1",
+      "--color-on-primary-container": "#e0f2fe",
+      "--color-accent": "#7dd3fc",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#0284c726",
+      "--color-secondary": "#6ee7b7",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#38bdf8",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "sandstone": {
+      "--color-bg": "#0b1220",
+      "--color-surface": "#1e293b",
+      "--color-surface-raised": "#253349",
+      "--color-muted": "#16202f",
+      "--color-fg": "#f8fafc",
+      "--color-muted-fg": "#b6c2d4",
+      "--color-outline": "#8fa0b8",
+      "--color-border": "#f8fafc24",
+      "--color-primary": "#e8b45c",
+      "--color-primary-container": "#b45309",
+      "--color-on-primary-container": "#fffbeb",
+      "--color-accent": "#e8b45c",
+      "--color-accent-fg": "#0b1220",
+      "--color-accent-soft": "#b4530926",
+      "--color-secondary": "#86b87e",
+      "--color-tertiary": "#ffb3ad",
+      "--color-error": "#ffb4ab",
+      "--color-danger": "#ffb4ab",
+      "--color-info": "#c8a26a",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#1e293b"
+    },
+    "mono": {
+      "--color-bg": "#09090b",
+      "--color-surface": "#18181b",
+      "--color-surface-raised": "#27272a",
+      "--color-muted": "#1c1c20",
+      "--color-fg": "#fafafa",
+      "--color-muted-fg": "#a1a1aa",
+      "--color-outline": "#8e8e93",
+      "--color-border": "#fafafa29",
+      "--color-primary": "#fff",
+      "--color-primary-container": "#52525b",
+      "--color-on-primary-container": "#fafafa",
+      "--color-accent": "#fff",
+      "--color-accent-fg": "#09090b",
+      "--color-accent-soft": "#52525b33",
+      "--color-secondary": "#a1a1aa",
+      "--color-tertiary": "#d4d4d8",
+      "--color-error": "#ff8a93",
+      "--color-danger": "#ff8a93",
+      "--color-info": "#d4d4d8",
+      "--color-on-color": "#0b1220",
+      "--color-glass": "#18181b"
+    },
+    "light": {
+      "--color-bg": "#f8fafc",
+      "--color-surface": "#fff",
+      "--color-surface-raised": "#fff",
+      "--color-muted": "#eaeff2",
+      "--color-fg": "#0f172a",
+      "--color-muted-fg": "#5a6675",
+      "--color-outline": "#475569",
+      "--color-border": "#0f172a1a",
+      "--color-primary": "#0b6ed6",
+      "--color-primary-container": "#0b6ed6",
+      "--color-on-primary-container": "#fff",
+      "--color-accent": "#0b6ed6",
+      "--color-accent-fg": "#fff",
+      "--color-accent-soft": "#0a84ff1a",
+      "--color-secondary": "#047857",
+      "--color-tertiary": "#dc2626",
+      "--color-error": "#be123c",
+      "--color-danger": "#be123c",
+      "--color-info": "#1d4ed8",
+      "--color-on-color": "#fff",
+      "--color-glass": "#fff"
+    },
+    "paper": {
+      "--color-bg": "#faf7f2",
+      "--color-surface": "#fff",
+      "--color-surface-raised": "#fff",
+      "--color-muted": "#efe9df",
+      "--color-fg": "#292018",
+      "--color-muted-fg": "#6e604e",
+      "--color-outline": "#6e604e",
+      "--color-border": "#2920181f",
+      "--color-primary": "#9a3412",
+      "--color-primary-container": "#c2410c",
+      "--color-on-primary-container": "#fff7ed",
+      "--color-accent": "#9a3412",
+      "--color-accent-fg": "#fff7ed",
+      "--color-accent-soft": "#9a34121a",
+      "--color-secondary": "#15803d",
+      "--color-tertiary": "#991b1b",
+      "--color-error": "#be123c",
+      "--color-danger": "#be123c",
+      "--color-info": "#1d4ed8",
+      "--color-on-color": "#fff",
+      "--color-glass": "#fff"
+    }
+  },
+  "shots": [
+    {
+      "theme": "aurora",
+      "page": "dashboard",
+      "route": "/",
+      "file": "aurora/dashboard.png",
+      "ok": true,
+      "textNodes": 36
+    },
+    {
+      "theme": "aurora",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "aurora/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "aurora",
+      "page": "notes",
+      "route": "/notes",
+      "file": "aurora/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "aurora",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "aurora/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "aurora",
+      "page": "review",
+      "route": "/review",
+      "file": "aurora/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "aurora",
+      "page": "stats",
+      "route": "/stats",
+      "file": "aurora/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "aurora",
+      "page": "plan",
+      "route": "/plan",
+      "file": "aurora/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "aurora",
+      "page": "settings",
+      "route": "/settings",
+      "file": "aurora/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "midnight",
+      "page": "dashboard",
+      "route": "/",
+      "file": "midnight/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "midnight",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "midnight/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "midnight",
+      "page": "notes",
+      "route": "/notes",
+      "file": "midnight/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "midnight",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "midnight/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "midnight",
+      "page": "review",
+      "route": "/review",
+      "file": "midnight/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "midnight",
+      "page": "stats",
+      "route": "/stats",
+      "file": "midnight/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "midnight",
+      "page": "plan",
+      "route": "/plan",
+      "file": "midnight/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "midnight",
+      "page": "settings",
+      "route": "/settings",
+      "file": "midnight/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "nebula",
+      "page": "dashboard",
+      "route": "/",
+      "file": "nebula/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "nebula",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "nebula/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "nebula",
+      "page": "notes",
+      "route": "/notes",
+      "file": "nebula/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "nebula",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "nebula/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "nebula",
+      "page": "review",
+      "route": "/review",
+      "file": "nebula/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "nebula",
+      "page": "stats",
+      "route": "/stats",
+      "file": "nebula/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "nebula",
+      "page": "plan",
+      "route": "/plan",
+      "file": "nebula/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "nebula",
+      "page": "settings",
+      "route": "/settings",
+      "file": "nebula/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "matrix",
+      "page": "dashboard",
+      "route": "/",
+      "file": "matrix/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "matrix",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "matrix/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "matrix",
+      "page": "notes",
+      "route": "/notes",
+      "file": "matrix/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "matrix",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "matrix/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "matrix",
+      "page": "review",
+      "route": "/review",
+      "file": "matrix/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "matrix",
+      "page": "stats",
+      "route": "/stats",
+      "file": "matrix/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "matrix",
+      "page": "plan",
+      "route": "/plan",
+      "file": "matrix/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "matrix",
+      "page": "settings",
+      "route": "/settings",
+      "file": "matrix/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "ember",
+      "page": "dashboard",
+      "route": "/",
+      "file": "ember/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "ember",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "ember/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "ember",
+      "page": "notes",
+      "route": "/notes",
+      "file": "ember/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "ember",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "ember/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "ember",
+      "page": "review",
+      "route": "/review",
+      "file": "ember/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "ember",
+      "page": "stats",
+      "route": "/stats",
+      "file": "ember/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "ember",
+      "page": "plan",
+      "route": "/plan",
+      "file": "ember/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "ember",
+      "page": "settings",
+      "route": "/settings",
+      "file": "ember/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "rosewood",
+      "page": "dashboard",
+      "route": "/",
+      "file": "rosewood/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "rosewood",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "rosewood/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "rosewood",
+      "page": "notes",
+      "route": "/notes",
+      "file": "rosewood/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "rosewood",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "rosewood/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "rosewood",
+      "page": "review",
+      "route": "/review",
+      "file": "rosewood/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "rosewood",
+      "page": "stats",
+      "route": "/stats",
+      "file": "rosewood/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "rosewood",
+      "page": "plan",
+      "route": "/plan",
+      "file": "rosewood/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "rosewood",
+      "page": "settings",
+      "route": "/settings",
+      "file": "rosewood/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "dashboard",
+      "route": "/",
+      "file": "cyberpunk/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "cyberpunk/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "notes",
+      "route": "/notes",
+      "file": "cyberpunk/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "cyberpunk/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "review",
+      "route": "/review",
+      "file": "cyberpunk/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "stats",
+      "route": "/stats",
+      "file": "cyberpunk/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "plan",
+      "route": "/plan",
+      "file": "cyberpunk/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "cyberpunk",
+      "page": "settings",
+      "route": "/settings",
+      "file": "cyberpunk/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "arctic",
+      "page": "dashboard",
+      "route": "/",
+      "file": "arctic/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "arctic",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "arctic/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "arctic",
+      "page": "notes",
+      "route": "/notes",
+      "file": "arctic/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "arctic",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "arctic/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "arctic",
+      "page": "review",
+      "route": "/review",
+      "file": "arctic/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "arctic",
+      "page": "stats",
+      "route": "/stats",
+      "file": "arctic/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "arctic",
+      "page": "plan",
+      "route": "/plan",
+      "file": "arctic/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "arctic",
+      "page": "settings",
+      "route": "/settings",
+      "file": "arctic/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "sandstone",
+      "page": "dashboard",
+      "route": "/",
+      "file": "sandstone/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "sandstone",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "sandstone/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "sandstone",
+      "page": "notes",
+      "route": "/notes",
+      "file": "sandstone/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "sandstone",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "sandstone/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "sandstone",
+      "page": "review",
+      "route": "/review",
+      "file": "sandstone/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "sandstone",
+      "page": "stats",
+      "route": "/stats",
+      "file": "sandstone/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "sandstone",
+      "page": "plan",
+      "route": "/plan",
+      "file": "sandstone/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "sandstone",
+      "page": "settings",
+      "route": "/settings",
+      "file": "sandstone/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "mono",
+      "page": "dashboard",
+      "route": "/",
+      "file": "mono/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "mono",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "mono/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "mono",
+      "page": "notes",
+      "route": "/notes",
+      "file": "mono/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "mono",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "mono/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "mono",
+      "page": "review",
+      "route": "/review",
+      "file": "mono/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "mono",
+      "page": "stats",
+      "route": "/stats",
+      "file": "mono/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "mono",
+      "page": "plan",
+      "route": "/plan",
+      "file": "mono/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "mono",
+      "page": "settings",
+      "route": "/settings",
+      "file": "mono/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "light",
+      "page": "dashboard",
+      "route": "/",
+      "file": "light/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "light",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "light/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "light",
+      "page": "notes",
+      "route": "/notes",
+      "file": "light/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "light",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "light/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "light",
+      "page": "review",
+      "route": "/review",
+      "file": "light/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "light",
+      "page": "stats",
+      "route": "/stats",
+      "file": "light/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "light",
+      "page": "plan",
+      "route": "/plan",
+      "file": "light/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "light",
+      "page": "settings",
+      "route": "/settings",
+      "file": "light/settings.png",
+      "ok": true,
+      "textNodes": 165
+    },
+    {
+      "theme": "paper",
+      "page": "dashboard",
+      "route": "/",
+      "file": "paper/dashboard.png",
+      "ok": true,
+      "textNodes": 101
+    },
+    {
+      "theme": "paper",
+      "page": "subjects",
+      "route": "/subjects",
+      "file": "paper/subjects.png",
+      "ok": true,
+      "textNodes": 45
+    },
+    {
+      "theme": "paper",
+      "page": "notes",
+      "route": "/notes",
+      "file": "paper/notes.png",
+      "ok": true,
+      "textNodes": 42
+    },
+    {
+      "theme": "paper",
+      "page": "sessions",
+      "route": "/sessions",
+      "file": "paper/sessions.png",
+      "ok": true,
+      "textNodes": 53
+    },
+    {
+      "theme": "paper",
+      "page": "review",
+      "route": "/review",
+      "file": "paper/review.png",
+      "ok": true,
+      "textNodes": 44
+    },
+    {
+      "theme": "paper",
+      "page": "stats",
+      "route": "/stats",
+      "file": "paper/stats.png",
+      "ok": true,
+      "textNodes": 139
+    },
+    {
+      "theme": "paper",
+      "page": "plan",
+      "route": "/plan",
+      "file": "paper/plan.png",
+      "ok": true,
+      "textNodes": 86
+    },
+    {
+      "theme": "paper",
+      "page": "settings",
+      "route": "/settings",
+      "file": "paper/settings.png",
+      "ok": true,
+      "textNodes": 165
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "issues": [
+    {
+      "theme": "aurora",
+      "page": "dashboard",
+      "issue": "OVERFLOW",
+      "items": [
+        {
+          "tag": "DIV",
+          "cls": "flex shrink-0 items-center gap-4",
+          "right": 1648,
+          "vw": 1440
+        },
+        {
+          "tag": "DIV",
+          "cls": "skeleton rounded-lg h-6 w-6",
+          "right": 1472,
+          "vw": 1440
+        },
+        {
+          "tag": "DIV",
+          "cls": "skeleton rounded-lg h-10 w-16",
+          "right": 1552,
+          "vw": 1440
+        }
+      ]
+    }
+  ]
+}

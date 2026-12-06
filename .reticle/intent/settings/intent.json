@@ -1,0 +1,325 @@
+{
+  "intents": {
+    "inline:clicking-changes-language-to-arabic-in-app-store-4168dfe5": {
+      "binding": {
+        "equals": "ar",
+        "kind": "state",
+        "path": "lang",
+        "store": "app"
+      },
+      "declaredAt": 1790366287224,
+      "id": "inline:clicking-changes-language-to-arabic-in-app-store-4168dfe5",
+      "provenBy": {
+        "at": 1790366287425,
+        "grade": "state",
+        "verdictId": "reticle_act_and_wait:1790366287425"
+      },
+      "state": "proved",
+      "statement": "Clicking العربية changes language to Arabic in app store",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/app/settings/page.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:clicking-done-button-closes-the-pairing-modal-adc4b3fa": {
+      "binding": {
+        "absent": true,
+        "contains": "تم",
+        "kind": "text"
+      },
+      "declaredAt": 1790371213511,
+      "id": "inline:clicking-done-button-closes-the-pairing-modal-adc4b3fa",
+      "provenBy": {
+        "at": 1790371214237,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371214237"
+      },
+      "state": "proved",
+      "statement": "Clicking done button closes the pairing modal",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:clicking-pair-new-device-button-opens-pairing-mo-a39a76e8": {
+      "binding": {
+        "contains": "إقران جهاز فرعي",
+        "kind": "text"
+      },
+      "declaredAt": 1790371185841,
+      "id": "inline:clicking-pair-new-device-button-opens-pairing-mo-a39a76e8",
+      "provenBy": {
+        "at": 1790371186427,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371186427"
+      },
+      "state": "proved",
+      "statement": "Clicking pair new device button opens pairing modal in Arabic with localized title and code instructions",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:clicking-use-mono-theme-updates-the-app-store-th-cfd0dcf1": {
+      "binding": {
+        "equals": "mono",
+        "kind": "state",
+        "path": "theme",
+        "store": "app"
+      },
+      "declaredAt": 1790366283950,
+      "id": "inline:clicking-use-mono-theme-updates-the-app-store-th-cfd0dcf1",
+      "provenBy": {
+        "at": 1790366284106,
+        "grade": "state",
+        "verdictId": "reticle_act_and_wait:1790366284106"
+      },
+      "state": "proved",
+      "statement": "Clicking Use Mono theme updates the app store theme to mono",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/app/settings/page.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:entering-the-6-digit-code-enables-connect-sync-abf94cdf": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Connect & Sync",
+          "role": "button"
+        },
+        "state": "enabled"
+      },
+      "declaredAt": 1791936060030,
+      "id": "inline:entering-the-6-digit-code-enables-connect-sync-abf94cdf",
+      "provenBy": {
+        "at": 1791936463688,
+        "grade": "presence",
+        "runId": "drive-s4fc3e0a0-fbee-43b4-9412-76919153d565",
+        "verdictId": "reticle_act_and_wait:1791936463688"
+      },
+      "state": "proved",
+      "statement": "Entering the 6-digit code enables Connect & Sync",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/sync/p2p-sync-modal.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936463694
+    },
+    "inline:entering-the-sender-s-6-digit-code-enables-conne-8c44301f": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Connect & Sync",
+          "role": "button"
+        },
+        "state": "enabled"
+      },
+      "declaredAt": 1791936426771,
+      "id": "inline:entering-the-sender-s-6-digit-code-enables-conne-8c44301f",
+      "provenBy": {
+        "at": 1791936427461,
+        "grade": "presence",
+        "runId": "drive-s4fc3e0a0-fbee-43b4-9412-76919153d565",
+        "verdictId": "reticle_act_and_wait:1791936427461"
+      },
+      "state": "proved",
+      "statement": "Entering the sender's 6-digit code enables Connect & Sync",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/sync/p2p-sync-modal.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936427470
+    },
+    "inline:generate-sync-code-publishes-a-6-digit-pairing-c-3cf3b33e": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "New code",
+          "role": "button"
+        },
+        "state": "present"
+      },
+      "declaredAt": 1791935941248,
+      "id": "inline:generate-sync-code-publishes-a-6-digit-pairing-c-3cf3b33e",
+      "provenBy": {
+        "at": 1791936401404,
+        "grade": "presence",
+        "runId": "drive-s7f05b03e-871f-47fd-9fb2-45745acf6916",
+        "verdictId": "reticle_act_and_wait:1791936401404"
+      },
+      "state": "proved",
+      "statement": "Generate Sync Code publishes a 6-digit pairing code and shows a waiting status so another device can dial in",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936401413
+    },
+    "inline:receive-mode-exposes-the-field-for-the-sender-s-ef7d7674": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Pairing code",
+          "role": "textbox"
+        },
+        "state": "present"
+      },
+      "declaredAt": 1791936422507,
+      "id": "inline:receive-mode-exposes-the-field-for-the-sender-s-ef7d7674",
+      "provenBy": {
+        "at": 1791936423209,
+        "grade": "presence",
+        "runId": "drive-s4fc3e0a0-fbee-43b4-9412-76919153d565",
+        "verdictId": "reticle_act_and_wait:1791936423209"
+      },
+      "state": "proved",
+      "statement": "Receive mode exposes the field for the sender's 6-digit pairing code",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/sync/p2p-sync-modal.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936423219
+    },
+    "inline:receive-mode-exposes-the-pairing-code-field-9ddae0c0": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Pairing code",
+          "role": "textbox"
+        },
+        "state": "present"
+      },
+      "declaredAt": 1791936458693,
+      "id": "inline:receive-mode-exposes-the-pairing-code-field-9ddae0c0",
+      "provenBy": {
+        "at": 1791936459369,
+        "grade": "presence",
+        "runId": "drive-s4fc3e0a0-fbee-43b4-9412-76919153d565",
+        "verdictId": "reticle_act_and_wait:1791936459369"
+      },
+      "state": "proved",
+      "statement": "Receive mode exposes the pairing code field",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/sync/p2p-sync-modal.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936459385
+    },
+    "inline:selecting-mono-theme-updates-the-theme-store-to-988e4904": {
+      "binding": {
+        "equals": "mono",
+        "kind": "state",
+        "path": "theme",
+        "store": "app"
+      },
+      "declaredAt": 1790367208197,
+      "id": "inline:selecting-mono-theme-updates-the-theme-store-to-988e4904",
+      "provenBy": {
+        "at": 1790367208424,
+        "grade": "state",
+        "verdictId": "reticle_act_and_wait:1790367208424"
+      },
+      "state": "proved",
+      "statement": "Selecting Mono theme updates the theme store to mono",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/app/settings/page.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:switching-language-to-arabic-renders-the-complet-22de726b": {
+      "binding": {
+        "contains": "المزامنة",
+        "kind": "text"
+      },
+      "declaredAt": 1790371160147,
+      "id": "inline:switching-language-to-arabic-renders-the-complet-22de726b",
+      "provenBy": {
+        "at": 1790371160935,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371160935"
+      },
+      "state": "proved",
+      "statement": "Switching language to Arabic renders the complete Sync section in Arabic with localized device roles, network states, and controls",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/app/settings/page.tsx"
+        ],
+        "route": "/settings"
+      }
+    },
+    "inline:the-receiving-device-opens-the-sync-modal-8b3b6d1a": {
+      "binding": {
+        "kind": "element",
+        "query": {
+          "name": "Receive from Device",
+          "role": "tab"
+        },
+        "state": "present"
+      },
+      "declaredAt": 1791936418531,
+      "id": "inline:the-receiving-device-opens-the-sync-modal-8b3b6d1a",
+      "provenBy": {
+        "at": 1791936455310,
+        "grade": "presence",
+        "runId": "drive-s4fc3e0a0-fbee-43b4-9412-76919153d565",
+        "verdictId": "reticle_act_and_wait:1791936455310"
+      },
+      "state": "proved",
+      "statement": "The receiving device opens the sync modal",
+      "status": "proved",
+      "subject": "settings",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/settings"
+      },
+      "updatedAt": 1791936455314
+    }
+  },
+  "subject": "settings",
+  "version": 1
+}

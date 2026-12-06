@@ -1,0 +1,20 @@
+{
+  "orders": [],
+  "ads": [],
+  "coupons": [],
+  "users": [],
+  "announcement": {
+    "id": "ann_default",
+    "isActive": false,
+    "badgeAr": "🔥 عرض إطلاق",
+    "badgeEn": "🔥 Launch Deal",
+    "messageAr": "خصم 60% لفترة محدودة على اشتراك Pro الشهري والفصلي! استخدم كود LAUNCH60",
+    "messageEn": "Save 60% on Ruvren Pro Semester and Annual passes! Use coupon code LAUNCH60",
+    "linkUrl": "/#pricing",
+    "linkTextAr": "ترقية الآن ⚡",
+    "linkTextEn": "Upgrade VIP ⚡",
+    "type": "promo",
+    "dismissible": true,
+    "updatedAt": "2026-09-20T15:03:31.502Z"
+  }
+}

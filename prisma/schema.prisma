@@ -1,0 +1,150 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id              String       @id @default(cuid())
+  email           String       @unique
+  fullName        String?
+  avatarUrl       String?
+  passwordHash    String?
+  
+  // Pro Subscription State
+  isPro           Boolean      @default(false)
+  proPlan         String?      // "monthly", "term", "annual"
+  proExpiresAt    DateTime?
+  isBanned        Boolean      @default(false)
+  bannedAt        DateTime?    // when the ban was applied (null while unbanned)
+  
+  // Stripe Customer Info
+  stripeCustomerId String?     @unique
+  
+  // Attribution & Fair Usage Policy
+  referralSource  String?      // e.g. "tiktok", "reddit", "direct"
+  dailyAiCount    Int          @default(0)
+  lastAiDate      DateTime     @default(now())
+  
+  orders          Order[]
+  
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([email])
+  @@index([isPro, proExpiresAt])
+}
+
+model Order {
+  id                String       @id @default(cuid())
+  userId            String
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  planId            String       // "monthly", "term", "annual"
+  amount            Decimal      @db.Decimal(10, 2)
+  currency          String       @default("EGP") // "EGP" or "USD"
+  paymentMethod     String       // "instapay", "stripe"
+  senderPhone       String?      // Phone number or handle (for manual EGP transfers)
+  stripeSessionId   String?      // Stripe Checkout Session ID (for USD payments)
+  receiptUrl        String?      // Optional uploaded receipt URL
+  adminNotes        String?      // Admin review notes / approval tracking
+  status            OrderStatus  @default(PENDING)
+  
+  reviewedAt        DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([userId, status])
+  @@index([createdAt])
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model SponsoredAd {
+  id              String       @id @default(cuid())
+  advertiserName  String
+  title           String
+  description     String?
+  imageUrl        String       // Banner image
+  targetUrl       String       // External destination URL
+  
+  placement       AdPlacement  @default(SIDEBAR)
+  impressions     Int          @default(0)
+  clicks          Int          @default(0)
+  
+  isActive        Boolean      @default(true)
+  startDate       DateTime     @default(now())
+  endDate         DateTime?
+  
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([isActive, placement])
+}
+
+enum AdPlacement {
+  SIDEBAR
+  DASHBOARD
+}
+
+model Coupon {
+  id              String       @id @default(cuid())
+  code            String       @unique
+  discountPercent Int          @default(0)
+  freeDays        Int          @default(0)
+  maxUses         Int          @default(100)
+  usedCount       Int          @default(0)
+  isActive        Boolean      @default(true)
+  expiresAt       DateTime?
+  
+  createdAt       DateTime     @default(now())
+
+  @@index([code])
+}
+
+/// Persistent analytics events. Page views were previously aggregated in a
+/// `globalThis` Map, which on Vercel serverless is isolated per lambda
+/// instance and wiped on every cold start — the dashboard showed zeroed or
+/// erratic numbers. Events are now rows, aggregated with indexed date ranges.
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  eventType   String   // e.g. "page_view"
+  path        String?
+  anonVisitor String?  // sha256(ip + user-agent + day), privacy-preserving
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([createdAt])
+}
+
+/// The global top-of-page announcement banner. Single row (`id = "global"`),
+/// read by both the admin editor and the public topbar so they can never
+/// disagree. Stored in Postgres rather than process memory because
+/// `globalThis` state does not survive across serverless invocations.
+model Announcement {
+  id          String   @id @default("global")
+  isActive    Boolean  @default(false)
+  badgeAr     String   @default("")
+  badgeEn     String   @default("")
+  messageAr   String   @default("")
+  messageEn   String   @default("")
+  linkUrl     String?
+  linkTextAr  String?
+  linkTextEn  String?
+  type        String   @default("promo") // "promo" | "info" | "warning" | "launch"
+  dismissible Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

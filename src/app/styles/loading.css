@@ -1,0 +1,35 @@
+/* All placeholders share one quiet, theme-aware sweep. No opacity pulsing. */
+@layer components {
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  max-width: 100%;
+  background-color: color-mix(in srgb, var(--color-fg) 9%, var(--color-surface));
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-fg) 7%, transparent), transparent);
+  animation: skeleton-sweep 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[dir="rtl"] .skeleton::after { animation-direction: reverse; }
+
+@keyframes skeleton-sweep {
+  0%, 15% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+
+.loading-region { contain: inline-size; }
+.loading-region [aria-hidden="true"] { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { display: none; animation: none; }
+}
+[data-reduced-motion="true"] .skeleton::after { display: none; animation: none; }
+}

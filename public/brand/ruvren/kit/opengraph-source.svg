@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07101E"/>
+      <stop offset="1" stop-color="#101D34"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#55C8FF"/>
+      <stop offset="1" stop-color="#1263FF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(400 0 0 370 930 310)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1263FF" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#1263FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#8DBBFF" fill-opacity=".16"/>
+    </pattern>
+    <filter id="shadow" x="650" y="90" width="510" height="470" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020611" flood-opacity=".4"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#glow)"/>
+  <path d="M700 0h500v630H700z" fill="url(#dots)" opacity=".46"/>
+  <rect x="1" y="1" width="1198" height="628" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+
+  <!-- Ruvren symbol -->
+  <g transform="translate(72 54) scale(.105)" fill="url(#brand)">
+    <path d="M110 158 109 170 213 223 231 222 305 182 395 222 400 263 390 276 256 341 255 408 320 454 413 541 494 547 509 540 508 463 411 388 511 319 507 160 309 58Z"/>
+    <path d="M102 204 95 213 97 490 173 540 201 549 215 526 213 263 200 250Z"/>
+  </g>
+  <text x="145" y="91" fill="#F7FAFF" font-family="Inter, Arial, sans-serif" font-size="35" font-weight="700" letter-spacing="1">Ruvren</text>
+  <text x="147" y="119" fill="#91A4C1" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3">YOUR KNOWLEDGE OS</text>
+
+  <text x="78" y="265" fill="#F7FAFF" font-family="Inter, Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">Keep what you learn.</text>
+  <text x="82" y="314" fill="#AAB9D0" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="400">Notes, flashcards, and spaced repetition in one place.</text>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="80" y="365" width="127" height="42" rx="12" fill="#14233B" stroke="#304563"/>
+    <path d="M99 380h13v13H99zM102 377h13v13" fill="none" stroke="#65C8FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="123" y="391" fill="#DCE7F7">Notes</text>
+
+    <rect x="219" y="365" width="161" height="42" rx="12" fill="#14233B" stroke="#304563"/>
+    <path d="M238 378h13v15h-13zM241 382h7M241 386h7" fill="none" stroke="#65C8FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="260" y="391" fill="#DCE7F7">Flashcards</text>
+
+    <rect x="392" y="365" width="206" height="42" rx="12" fill="#14233B" stroke="#304563"/>
+    <path d="M412 380a8 8 0 1 1-1 9M411 377v5h5" fill="none" stroke="#65C8FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="433" y="391" fill="#DCE7F7">Spaced repetition</text>
+  </g>
+
+  <!-- Study card illustration -->
+  <g filter="url(#shadow)">
+    <g transform="rotate(7 919 198)">
+      <rect x="777" y="120" width="300" height="160" rx="22" fill="#162744" stroke="#40587A" stroke-opacity=".72"/>
+      <text x="802" y="158" fill="#77D2FF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">YOUR NOTES</text>
+      <path d="M803 181h228M803 199h192M803 217h214" stroke="#7D91AE" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="1035" cy="151" r="7" fill="#2E7BFF"/>
+    </g>
+
+    <rect x="700" y="230" width="420" height="300" rx="24" fill="#F7FAFF"/>
+    <rect x="700.75" y="230.75" width="418.5" height="298.5" rx="23.25" fill="none" stroke="#C7D6EC" stroke-width="1.5"/>
+    <circle cx="737" cy="269" r="6" fill="#1685FF"/>
+    <text x="755" y="274" fill="#536781" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">ACTIVE RECALL</text>
+    <path d="M730 300h360" stroke="#DFE7F2"/>
+    <text x="735" y="352" fill="#12223B" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700">Can you explain the idea</text>
+    <text x="735" y="389" fill="#12223B" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700">without looking?</text>
+    <text x="735" y="433" fill="#667B98" font-family="Inter, Arial, sans-serif" font-size="15">Take a moment to remember.</text>
+    <rect x="735" y="463" width="158" height="42" rx="12" fill="#1263FF"/>
+    <text x="759" y="490" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Reveal answer</text>
+    <path d="m870 479 6 5-6 5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

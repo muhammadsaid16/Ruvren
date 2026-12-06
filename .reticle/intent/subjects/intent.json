@@ -1,0 +1,131 @@
+{
+  "intents": {
+    "inline:clicking-close-button-dismisses-universal-import-ba2e7274": {
+      "binding": {
+        "absent": true,
+        "kind": "element",
+        "query": {
+          "name": "Universal Importer & Vault Backup",
+          "role": "dialog"
+        }
+      },
+      "declaredAt": 1790371858965,
+      "id": "inline:clicking-close-button-dismisses-universal-import-ba2e7274",
+      "provenBy": {
+        "at": 1790371859647,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371859647"
+      },
+      "state": "proved",
+      "statement": "Clicking close button dismisses universal import dialog",
+      "status": "proved",
+      "subject": "subjects",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/subjects"
+      }
+    },
+    "inline:clicking-create-subject-button-opens-new-subject-1434ebe4": {
+      "binding": {
+        "contains": "مادة جديدة",
+        "kind": "text"
+      },
+      "declaredAt": 1790371769252,
+      "id": "inline:clicking-create-subject-button-opens-new-subject-1434ebe4",
+      "provenBy": {
+        "at": 1790371769957,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371769957"
+      },
+      "state": "proved",
+      "statement": "Clicking create subject button opens new subject modal",
+      "status": "proved",
+      "subject": "subjects",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/subjects"
+      }
+    },
+    "inline:clicking-create-subject-opens-the-subject-creati-d25bcbee": {
+      "binding": {
+        "contains": "Name",
+        "kind": "text"
+      },
+      "declaredAt": 1790366256528,
+      "id": "inline:clicking-create-subject-opens-the-subject-creati-d25bcbee",
+      "provenBy": {
+        "at": 1790366256656,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790366256656"
+      },
+      "state": "proved",
+      "statement": "Clicking Create Subject opens the subject creation modal",
+      "status": "proved",
+      "subject": "subjects",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/subjects"
+      }
+    },
+    "inline:library-header-action-import-backup-and-empty-st-cecceff7": {
+      "binding": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "contains": "Import / Backup",
+            "kind": "text"
+          },
+          {
+            "contains": "Create Subject",
+            "kind": "text"
+          }
+        ]
+      },
+      "declaredAt": 1790366245744,
+      "id": "inline:library-header-action-import-backup-and-empty-st-cecceff7",
+      "provenBy": {
+        "at": 1790366245762,
+        "grade": "presence",
+        "verdictId": "reticle_assert:1790366245762"
+      },
+      "state": "proved",
+      "statement": "Library header action Import / Backup and empty state Create Subject are rendered together",
+      "status": "proved",
+      "subject": "subjects",
+      "surface": {
+        "route": "/subjects"
+      }
+    },
+    "inline:submitting-new-subject-form-persists-the-subject-cbca7722": {
+      "binding": {
+        "contains": "الفيزياء المتقدمة",
+        "kind": "text"
+      },
+      "declaredAt": 1790371826174,
+      "id": "inline:submitting-new-subject-form-persists-the-subject-cbca7722",
+      "provenBy": {
+        "at": 1790371826905,
+        "grade": "presence",
+        "verdictId": "reticle_act_and_wait:1790371826905"
+      },
+      "state": "proved",
+      "statement": "Submitting new subject form persists the subject and renders its card in the library list",
+      "status": "proved",
+      "subject": "subjects",
+      "surface": {
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "route": "/subjects"
+      }
+    }
+  },
+  "subject": "subjects",
+  "version": 1
+}

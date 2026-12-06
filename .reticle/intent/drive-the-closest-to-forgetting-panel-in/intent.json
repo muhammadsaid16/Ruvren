@@ -1,0 +1,18 @@
+{
+  "intents": {
+    "flow:drive-the-closest-to-forgetting-panel-includes-cards-t": {
+      "declaredAt": 1792839905304,
+      "id": "flow:drive-the-closest-to-forgetting-panel-includes-cards-t",
+      "state": "declared",
+      "statement": "the Closest to Forgetting panel includes cards that were never reviewed but are already overdue, ranked above cards whose recall is still high",
+      "status": "proposed",
+      "subject": "drive-the-closest-to-forgetting-panel-in",
+      "surface": {
+        "flow": "drive-the-closest-to-forgetting-panel-includes-cards-t"
+      },
+      "updatedAt": 1792839905307
+    }
+  },
+  "subject": "drive-the-closest-to-forgetting-panel-in",
+  "version": 1
+}

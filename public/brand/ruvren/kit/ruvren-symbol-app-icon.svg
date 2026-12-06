@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Ruvren</title><rect width="256" height="256" rx="57.6" fill="#0A84FF"/><g transform="translate(-8.9 1.02) scale(0.992)" fill="none">
+  
+  <desc>Simplified Ruvren logo for 16-24px use: thicker strokes, straighter leg.</desc>
+  <rect x="60" y="48" width="32" height="160" rx="6" fill="#ffffff"/>
+  <rect x="60" y="48" width="104" height="32" rx="6" fill="#ffffff"/>
+  <path d="M164 48 A52 52 0 0 1 164 152" stroke="#ffffff" stroke-width="32" fill="none" stroke-linecap="butt"/>
+  <line x1="140" y1="136" x2="180" y2="192" stroke="#ffffff" stroke-width="32" stroke-linecap="round"/>
+</g></svg>
